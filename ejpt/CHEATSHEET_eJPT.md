@@ -84,6 +84,9 @@ nmap -p445 --script smb-vuln-ms17-010 IP         # EternalBlue — confirma ante
 nmap -p445 --script "smb-vuln-*" IP              # todas vulns SMB (ms17-010, ms08-067, conficker...)
 nmap -p445 --script smb-enum-shares,smb-enum-users,smb-enum-domains IP
 nmap -p139,445 --script smb-security-mode,smb2-security-mode IP   # assinatura SMB
+#   "enabled and required" = NAO relayavel | "enabled but not required" = RELAYAVEL
+#   vazio (host SMB2): SMB1-only ou porta fora do padrao -> --script-args smbport=N
+#   (detalhe: evolucao/pesquisa_2026-12-17_smb2-signing-negotiate-wire.md)
 
 # FTP
 nmap -p21 --script ftp-anon IP                   # login anônimo permitido?
@@ -365,6 +368,14 @@ wpscan: AUSENTE → usar 'nmap --script http-wordpress-enum' + manual
 # ADENDO 19/OUT — o que foi EXECUTADO hoje (e o que isso muda no comando)
 
 ## A. SMB — cadeia completa validada (era só teoria antes)
+
+**Signing — 2 bits decidem relay (SMB2 NEGOTIATE Response, SecurityMode offset 66)** `[17/dez]`
+`0x0003` = enabled+required → relay SMB NÃO funciona · `0x0001` = enabled mas NÃO required → relayável · `0x0000` desligado.
+`smb2-security-mode` é `default` (já sai no `-sC`); a linha impressa é o dialeto que o servidor escolheu (um só), não "cada dialeto".
+Quando ele cala: (a) servidor SMB1-only → usar `smb-security-mode`/`smb2-capabilities` (diz "SMB 2+ not supported"); (b) porta não padrão → `--script-args smbport=4450`; (c) 445 `open|filtered` (hostrule exige `open`).
+Sem nmap: `python3 ~/LIBERTUS/scripts/smb2_signing_probe.py IP [porta]` (stdlib; imprime o SecurityMode cru).
+Ler o bit: `smb2.lua negotiate_v2()` / `smb2-security-mode.nse`; origem: MS-SMB2 §2.2.3/§2.2.4.
+
 
 **Enum anônimo de shares**
 ```bash
