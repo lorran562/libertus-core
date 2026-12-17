@@ -236,7 +236,7 @@ def _systemctl_show(unidade, usuario=False):
 UNIDADES_VIGIADAS = [
     ("libertus.service", False),          # legado root (Type=forking)
     ("libertus-bot.service", False),      # bot Telegram legado
-    ("hermes-gateway.service", False),    # canal oficial (se existir)
+    ("hermes-gateway.service", True),     # canal oficial — unit de USUARIO (--user)
     ("libertus-watchdog.service", True),  # supervisor real (user)
 ]
 
