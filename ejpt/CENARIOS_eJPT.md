@@ -836,6 +836,82 @@ bash ~/LIBERTUS/ejpt/pivot_up.sh down     # derrubar ao terminar
 | D — SSH | 127.0.0.1:2222 | ✅ UP, `msfadmin:msfadmin`, msf abriu sessão e ssh-brute confirmou |
 | E — Pivot | lab `pivot_up.sh` | ⏸ parado (subir só se for treinar) |
 
+---
+
+# ADENDO 19/DEZ — SMB1, impacket e o DVWA que quebrou (medido hoje, 11:08–11:20)
+
+## A.1 — Cenário A quando o alvo é SMB1 (o caso que o smbclient 4.19 não cobre)
+
+```
+PORTA 445 ABERTA + smbclient -L //IP -N devolve NT_STATUS_CONNECTION_DISCONNECTED
+      → NÃO é "sem acesso". É SMB1-only e o cliente do Samba 4.19 não fala SMB1.
+```
+
+Comandos, na ordem:
+
+```bash
+# 1) confirma que é SMB1 (o nmap diz na cara)
+nmap -p 445 --script smb-os-discovery,smb-security-mode,smb-enum-shares IP
+
+# 2) enumera com impacket (fala SMB1)
+smbclient-impacket -no-pass guest@IP
+#    shares → use <share> → ls → get <arquivo>
+
+# 3) em SMB1 a lista de shares também sai por nmap, sem login
+nmap -p 445 --script smb-enum-shares --script-args smbuser=guest,smbpass= IP
+
+# 4) credencial achada? dump de hash com impacket (sem meterpreter)
+secretsdump-impacket 'user:senha@IP'
+```
+
+Validado hoje em `172.28.77.11`: `shares` devolveu **publico / financeiro / rh / IPC$**
+e `ls publico` mostrou `leia-me.txt`.
+
+> **erro que eu mesmo cometi hoje**: `smbclient -m SMB1` → Samba 4.19 responde
+> `invalid value 'SMB1'`. Não existe mais esse atalho. O impacket **já estava** em
+> `~/venvs/pentest/bin` (71 scripts) — só faltavam os atalhos `~/bin/*-impacket`.
+
+## A.2 — SMB2/SMB3 (o caso normal) — o que muda
+
+`smbclient -L //IP -N` funciona (= anônimo). Se voltar
+`Anonymous login successful / tree connect failed: NT_STATUS_ACCESS_DENIED`, é isto:
+**o login anônimo entrou, mas a listagem de shares é fechada**. Não é falha de comando —
+próximo passo é usuário válido ou `nmap --script smb-enum-shares` (que fala diferente do smbclient).
+Medido hoje no `172.28.77.12`.
+
+## A.3 — Cenário C (web): por que o sqlmap dizia "não injetável" no DVWA
+
+O DVWA exige sessão. **Com session cookie (login admin:password, `security=low`), o mesmo
+`id=1` deu 3 técnicas em 1 minuto**: boolean-blind, error-based (FLOOR) e UNION (2 colunas),
+back-end MariaDB. Ou seja: **coletar sessão primeiro** (navegador → DevTools → cookie, ou
+`curl -c/-b`), só depois `sqlmap --cookie="PHPSESSID=...; security=low"`.
+
+## A.4 — O que quebrou no lab hoje e como o `lab_health.py` resolve
+
+Medido às 11:08: `http://localhost:8080` respondia **302 → /setup.php** e `admin:password`
+**não logava** (não era senha: era banco ausente). Causa: o **MariaDB do container estava
+morto** (o `service mysql start` do entrypoint não subiu) e o banco `dvwa` nunca criado.
+Conserto (2 passos, sem root):
+
+```bash
+docker exec libertus-dvwa sh -c 'service mysql status || service mysql start'
+# abrir http://localhost:8080/setup.php -> "Create / Reset Database"   (ou o script faz):
+python3 ~/LIBERTUS/ejpt/lab_health.py
+```
+
+Depois: login OK, SQLi page OK. **Faz isso antes de qualquer treino hoje** — não é opcional.
+
+## A.5 — Estado dos alvos (19/dez, 11:20 — medido)
+
+| Cenário | Alvo | Estado |
+|---|---|---|
+| A — SMB | 172.28.77.11 (SMB1) / .12 (SMB2) / .50 (relayable) | ✅ UP · enum OK via impacket |
+| B — FTP | 127.0.0.1:2121 | ✅ UP (`msfadmin:msfadmin`) |
+| C — Web | localhost:8080 (DVWA) / 3000 (Juice) | ✅ **DVWA consertado hoje**; Juice 200 |
+| D — SSH | 127.0.0.1:2222 | ✅ UP (`msfadmin:msfadmin`) |
+| E — Pivot | `pivot_up.sh` | ⏸ parado (subir se for treinar) |
+
+
 
 
 

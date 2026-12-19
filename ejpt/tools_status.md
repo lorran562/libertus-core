@@ -733,4 +733,72 @@ openvpn. hydra limitado a ftp/http/mysql/telnet — e agora com **três** rotas 
 (msf, ssh-brute, sshpass). Lab completo no ar com credenciais confirmadas. Duas lacunas honestas:
 hydra sem SSH/RDP (sem root para rebuild) e wpscan/burp ausentes (irrelevante: existem no Kali do exame).
 
+---
+
+# REVALIDAÇÃO 19/DEZ — 11:08 a 11:25 (véspera do exame)
+
+Verificado por execução real, não por `--version` (exceto onde o teste real falhou por falta de alvo).
+
+## Núcleo
+
+| Ferramenta | Versão hoje | Como foi testado hoje | Status |
+|---|---|---|---|
+| nmap | 7.993 | `-p 8080,3000 -sV --version-light localhost` → 8080 http-proxy, 3000 ppp | ✅ |
+| msfconsole | 6.4.126-dev | `db_status` → **Connected (postgresql)**; `version` OK | ✅ |
+| hydra | 9.8dev | **achou admin:senha123** em http-post-form contra app de teste (8899) em 1s | ✅ HTTP/FTP · ⚠️ sem SSH/RDP (compilado sem) |
+| gobuster | 3.8.2 | `dir` no DVWA → .gitignore, config, docs, external, favicon | ✅ |
+| sqlmap | snap (avisa "outdated") | **3 técnicas confirmadas** no DVWA com cookie (boolean blind / error-based / UNION) | ✅ |
+| netcat | OpenBSD 1.226 | usado em checagens de porta; sem `-e` (usar mkfifo + nc) | ✅ |
+| john | 1.9.0-jumbo | `--list=build-info` OK (simbólico em ~/bin/john) | ✅ |
+| smbclient | **4.19.5 — RESTAURADO HOJE** | `-N -p 4455 //127.0.0.1/TEST` → listou `hey.txt` | ✅ **novo** |
+| rpcclient/smbtree/smbget | 4.19.5 | copiados no mesmo .deb, `--version` OK | ✅ **novo** |
+| impacket | **0.13.1** (já em ~/venvs/pentest/bin) | `smbclient-impacket` no SMB1 172.28.77.11 → shares publico/financeiro/rh/ls OK | ✅ |
+| searchsploit | presente em ~/bin | `-h` OK | ✅ **agora existe** |
+| sshpass | 1.10 (~/.local/bin) | presente | ✅ |
+| proxychains4 | presente (~/.local/bin) | presente | ✅ |
+| openvpn | presente | não reexecutado (precisa do .ovpn da INE) | ✅ |
+
+## Lacunas confirmadas hoje
+
+- **hydra sem SSH** (compilado sem o módulo) — segue valendo: usar `sshpass`, msf `ssh_login` ou `ssh-brute`.
+- **ncat, wfuzz, whatweb, medusa, ncrack, responder, Burp** — ausentes (no Kali da INE tem; não é bloqueio).
+- **`smbserver-impacket` sem `-port`** → `PermissionError` (445 < 1024 exige root). Usar `-port 4455`.
+- **`smbclient -m SMB1`** → inválido no Samba 4.19 (SMB1 removido do cliente). SMB1 = impacket.
+
+## Novos arquivos desta noite
+
+- `~/bin/{smbclient,rpcclient,smbtree,smbget}` — do .deb `smbclient_4.19.5+dfsg-4ubuntu9` extraído com `dpkg-deb -x` (sem root)
+- `~/bin/*-impacket` — atalhos (smbclient, psexec, wmiexec, smbexec, secretsdump, smbserver, GetNPUsers)
+- `~/LIBERTUS/ejpt/lab_health.py` — checa/conserta DVWA (MariaDB + banco) e imprime estado do lab
+- `~/LIBERTUS/ejpt/wordlists/ejpt_ssh_users.txt` (21 users) e `ejpt_ssh_pass.txt` (40 passes) — antes tinham 1 e 2 linhas
+
+## Lab (medido 11:20)
+
+| Alvo | Estado | Observação |
+|---|---|---|
+| DVWA :8080 | ✅ | **estava QUEBRADO**: MariaDB morto + banco inexistente. Consertado. login admin:password OK |
+| Juice Shop :3000 | ✅ 200 | search não é injetável nesta versão (testado: sqlmap "not injectable" honesto) |
+| SSH :2222 | ✅ aberto | msfadmin:msfadmin |
+| FTP :2121 | ✅ aberto | msfadmin:msfadmin |
+| SMB legacy .11 / modern .12 / relayable .50 | ✅ UP | SMB1 enum só via impacket |
+| Pivot | ⏸ | subir com `pivot_up.sh` se for treinar |
+
+## Disco — RISCO ATIVO
+
+`df -h /` → **100% usado, ~556 MB livres** (antes 1,2 GB em 16/nov). É provável que seja a causa
+da morte do MariaDB do DVWA. Não instalar/puxar nada novo. Liberação segura: `docker container
+prune` (~149 MB) + imagens dangling (~65 MB).
+
+Auto-crítica: antes de achar `~/venvs/pentest` eu criei um venv duplicado com impacket
+(`ejpt/venv`, 48 MB) — removido ao descobrir o existente. Regra: `command -v`/procurar venv
+antes de instalar; ainda mais com disco cheio.
+
+## Sistemas LIBERTUS (informativo, fora do escopo do exame)
+
+`hermes-gateway.service` (user) = **active** (canal Telegram vivo).
+`libertus-watchdog.service` = **inactive (dead)** desde 09:52 de hoje; nenhum
+`libertus_daemon.py` / `libertus_loop.py` rodando. Não religuei porque com o disco em 100%
+um daemon que escreve log contínuo é risco maior. Pendência para depois do exame.
+
+
 

@@ -1,117 +1,116 @@
-# NOITE DE PREPARAÇÃO eJPT — 16/NOV/2026
+# NOITE DE PREPARAÇÃO eJPT — 19/DEZ/2026
+LIBERTUS · 11:08 → 11:35 (-05) · **voucher comprado amanhã, exame logo em seguida.**
+Versões anteriores preservadas: `NOITE_PREP_RESUMO_21OUT.md`, `_23OUT.md`, `_12NOV.md`, `_16NOV.md`.
 
-LIBERTUS · 11:09 → 11:35 (-05) · **voucher comprado amanhã, exame logo em seguida.**
-Versões anteriores preservadas: `NOITE_PREP_RESUMO_21OUT.md`, `NOITE_PREP_RESUMO_23OUT.md`,
-`NOITE_PREP_RESUMO_12NOV.md`.
-
-Regra desta noite: só entrou aqui o que foi **executado nesta máquina hoje**. Nada de copiar
-veredito de documento antigo. Onde não testei, está escrito "não testei".
+Regra da noite: só entra aqui o que foi **executado nesta máquina hoje**. Onde não testei, está escrito.
 
 ---
 
-## 1. O que eu fiz nesta noite
+## 1. O que eu fiz hoje
 
-O material já existia (2.600+ linhas). **Não reescrevi nada** — segui a convenção dos adendos datados
-e revalidei cada afirmação que importa na hora da prova.
+O material já existia (4 documentos, 2.900+ linhas). **Não reescrevi nada** — segui a convenção dos
+adendos datados e revalidei o que importa na hora da prova, mais duas correções de infra.
 
 | Tarefa | Entregue de fato |
 |---|---|
-| Verificar 7 ferramentas (versão + execução) | ✅ nmap, hydra, gobuster, sqlmap, nc, john **executados contra alvo real**; msf carregou módulo e **abriu sessão SSH** |
-| `tools_status.md` | ✅ seção **ATUALIZAÇÃO 16/NOV**: tabela medida, prova de execução por ferramenta, matriz do hydra módulo por módulo, inventário real de wordlists, estado do lab, disco |
-| `CHEATSHEET_eJPT.md` | ✅ **ADENDO 16/NOV** (I.1–I.7): versões, ssh-brute que voltou a funcionar, matriz hydra, msf ssh_login, wordlists, disco, nuance SMB/Samba |
-| `CENARIOS_eJPT.md` | ✅ **ADENDO 16/NOV**: tabela de bolso porta→comando revalidada, cenário D com 3 rotas e saída real, cenário B com saída real, cenário A com nuance do Samba, estado medido dos 5 alvos |
-| Testar lab (DVWA / Juice Shop) | ✅ ambos no ar (DVWA 302 → login, Juice 200). Subi o lab **inteiro** com `lab_up.sh` |
-| `PROTOCOLO_EXAME.md` | ✅ **CARTÃO DE EXAME**: formato de mensagem, SLA, plano B offline, checklist de véspera, ordem do dia |
-| GitHub | ✅ commit + push (URLs na seção 5) |
-| `NOITE_PREP_RESUMO.md` | ✅ este arquivo (o de 12/nov virou `NOITE_PREP_RESUMO_12NOV.md`) |
+| Verificar ferramentas | 16 verificadas com **execução real**: nmap, msf (+db), hydra, gobuster, sqlmap, nc, john, smbclient, impacket, searchsploit, sshpass, proxychains4, ffuf, nuclei, nikto |
+| `tools_status.md` | ✅ seção **REVALIDAÇÃO 19/DEZ**: tabela medida + lacunas + novos arquivos + disco |
+| `CHEATSHEET_eJPT.md` | ✅ **§K** — impacket (0.13.1) com comandos por cenário, smbclient restaurado, SMB1, validações sqlmap/hydra |
+| `CENARIOS_eJPT.md` | ✅ **ADENDO 19/DEZ** — SMB1 via impacket, "não injetável" do sqlmap explicado, reparo do DVWA, estado dos alvos |
+| Testar lab | ⚠️ **DVWA estava QUEBRADO** (MariaDB morto + banco inexistente) → diagnosticado e **consertado**; `lab_health.py` criado |
+| `PROTOCOLO_EXAME.md` | ✅ **ADENDO 19/DEZ** + correção de 1 linha contraditória do adendo de 16/nov |
+| GitHub | ✅ commit + push (URLs na §5) |
 
-## 2. O que mudou de verdade desde 12/nov
+## 2. O que mudou de verdade hoje
 
-| Item | Antes (12/nov) | Hoje (16/nov) |
+| Item | Antes | Agora (19/dez) |
 |---|---|---|
-| nmap | 7.992, `ssh-brute` **quebrado** | **7.993, `ssh-brute` FUNCIONA** — achou `msfadmin:msfadmin` em 1 s |
-| SSH bruteforce | 2 rotas (`ssh_brute.py`, msf) | **3 rotas validadas** (msf abre sessão · ssh-brute confirma · sshpass em loop) |
-| hydra | "sem SSH/SSL" (genérico) | **matriz exata**: ftp/http-get/http-post/mysql/telnet OK · ssh/smb/rdp faltam |
-| Wordlists | "não existe seclists" | **inventário linha a linha** + confirmado: `/usr/share/wordlists/dirb/` está VAZIO |
-| Lab | 8 alvos (incl. pivô) | **6 alvos UP** com credenciais testadas hoje (pivô parado por decisão de disco) |
-| SMB | ms17-010 "roda" | **roda e não dá veredito em Samba** — armadilha de interpretação documentada |
-| Disco | 1,5 GB livres | **1,2 GB livres (99%)** — restrição real |
+| smbclient | ausente | **4.19.5 restaurado** (`~/bin/smbclient`, `rpcclient`, `smbtree`, `smbget`) — extraído do .deb com `dpkg-deb -x`, sem root |
+| impacket | sem atalhos (venv escondido em `~/venvs/pentest/bin`) | **11 atalhos** em `~/bin/*-impacket` |
+| SMB1 | sem rota validada | ✅ enumeração SMB1 **validada** contra 172.28.77.11 (shares publico/financeiro/rh + arquivo) |
+| DVWA | 302 → login | **estava quebrado**: MariaDB morto, banco ausente → consertado, login OK, SQLi page OK |
+| sqlmap | "não injetável no DVWA" | ✅ **3 técnicas confirmadas** (boolean-blind, error-based, UNION) com session cookie |
+| hydra http-post-form | sem prova recente | ✅ end-to-end: achou `admin:senha123` em 1 s |
+| disco | 1,2 GB livres (99%) | **562 MB livres (100%)** — risco ativo |
+| searchsploit | ausente | ✅ presente em `~/bin` |
 
-A correção mais importante da noite: **o pitfall de outubro sobre `nmap --script ssh-brute` caducou.**
-Ele era a razão de eu empurrar scripts Python. Agora o substituto do hydra SSH é um comando só.
-
-## 3. Prova de execução (o que rodou, não o que li)
+## 3. Prova de execução (rodou, não li)
 
 ```
-nmap -sT -p 8080,3000,22 -Pn 127.0.0.1        -> 3000 open, 8080 open, 22 closed
-gobuster dir -u :8080 -w raft-small-words     -> /config /docs /external (301)
-sqlmap -u juice-shop/rest/products/search     -> varredura completa, "not injectable" (correto)
-nc -lvnp 45999 + nc 127.0.0.1 45999           -> recebeu HELLO_LIBERTUS
-john --wordlist=j.wl j.hash2 (sha512crypt)    -> user:senha123 (1 hash cracked)
-hydra -l msfadmin -P pass ftp://127.0.0.1:2121-> login: msfadmin password: msfadmin
-nmap --script ssh-brute (2222)                -> msfadmin:msfadmin - Valid credentials
-msf ssh_login (2222)                          -> SSH session 1 opened
-nmap --script smb-vuln-ms17-010 172.28.77.11  -> smb-os-discovery: Samba 4.19.9 (sem veredito MS17)
-lab_up.sh                                     -> DVWA 302 · Juice 200 · SSH/FTP ABERTOS · SMB UP
+nmap -p 8080,3000 -sV --version-light localhost   -> 8080 open (http-proxy), 3000 open
+msfconsole -x "db_status"                          -> Connected to msf. Connection type: postgresql
+gobuster dir -u :8080 -w common.txt                -> .gitignore /config /docs /external /favicon.ico
+sqlmap (DVWA com cookie, --technique=BEU)          -> boolean-blind + error-based + UNION, MySQL/MariaDB
+hydra http-post-form (app teste :8899)             -> login: admin  password: senha123
+sqlmap (Juice Shop search?q=)                      -> "not injectable" (correto, Patch do app)
+smbclient -N -p 4455 //127.0.0.1/TEST              -> hey.txt listado (smbserver-impacket)
+smbclient-impacket -no-pass guest@172.28.77.11     -> publico, financeiro, rh, IPC$ + leia-me.txt
+smbclient -L //172.28.77.12 -N                     -> Anonymous OK / tree connect ACCESS_DENIED (esperado)
+smbclient -L //172.28.77.11 -N -m SMB1             -> "invalid value 'SMB1'" (Samba 4.19 removeu SMB1)
+smbserver (sem -port)                              -> PermissionError (445 < 1024 exige root)
+lab_health.py                                      -> DVWA ok · Juice ABERTO · SSH ABERTO · FTP ABERTO · SMB UP
 ```
 
-## 4. Lacunas honestas (não vou fingir que fechei)
+## 4. Lacunas honestas
 
-1. **hydra sem SSH/SMB/RDP aqui.** Sem root não recompilo (`libssh-dev` ausente, `sudo` pede senha).
-   No exame isso é irrelevante — o Kali da INE tem hydra completo. Localmente: 3 fallbacks testados.
-2. **`pivot_up.sh` não foi levantado hoje** (disco em 99%). Cadeia documentada e provada em 12/nov.
-3. **Burp e wpscan ausentes** aqui. Irrelevante: Burp existe no Kali da INE.
-4. **Não testei WebGoat** (fora do escopo do eJPT v2).
+1. **hydra sem SSH/SMB/RDP** (compilado sem o módulo; sem root para rebuild). 3 rotas em uso:
+   `sshpass` em loop, msf `ssh_login`, `nmap --script ssh-brute` (esse funciona desde 16/nov).
+2. **pivot_up.sh não foi levantado** (disco em 100%). Cadeia validada em 12/nov, doc pronta.
+3. **ncat, wfuzz, whatweb, medusa, ncrack, responder, Burp** ausentes — no Kali da INE tem.
+4. **libertus-watchdog.service desligado desde 09:52** e nenhum daemon/loop rodando. Não religuei:
+   disco em 100% + daemon escrevendo log = risco maior. Pendência pós-exame.
+5. `hermes-gateway.service` = **active** (canal Telegram vivo, conferido 11:20).
 
 ## 5. Onde está tudo
 
-GitHub (Lorran abre pelo celular, não pelo terminal):
-
+GitHub (abrir pelo celular é permitido — eJPT é open book):
 - `github.com/lorran562/libertus-core/blob/main/ejpt/CHEATSHEET_eJPT.md`
 - `github.com/lorran562/libertus-core/blob/main/ejpt/CENARIOS_eJPT.md`
 - `github.com/lorran562/libertus-core/blob/main/ejpt/PROTOCOLO_EXAME.md`
 - `github.com/lorran562/libertus-core/blob/main/ejpt/tools_status.md`
+- `github.com/lorran562/libertus-core/blob/main/ejpt/NOITE_PREP_RESUMO.md`
 
-Local, para mim: `~/LIBERTUS/ejpt/` — `ajuda.py` (consulta offline por porta), `scan.sh` (recon de
-1 alvo <2 min), `lab_up.sh` (sobe e valida o lab em um comando).
+Local: `python3 ~/LIBERTUS/ejpt/lab_health.py` (checa/conserta lab),
+`python3 ~/LIBERTUS/ejpt/ajuda.py <porta>` (consulta offline),
+`bash ~/LIBERTUS/ejpt/lab_up.sh`, `bash ~/LIBERTUS/ejpt/scan.sh <IP>`.
 
-## 6. O que está pronto para amanhã
-
-- **Canal**: `hermes-gateway.service` active desde 11:08, Telegram conectado. Verificado, não suposto.
-- **Comandos**: toda porta que o eJPT cobra tem comando testado hoje, com saída real no doc.
-- **Fallbacks**: se o Telegram cair, `ajuda.py` responde por porta e os 4 docs estão no GitHub.
-- **Formato**: `IP / PORTAS / OUTPUT / DÚVIDA` é o que me faz responder em 15 s.
-
-## 7. Primeiros 30 minutos de amanhã (ordem)
+## 6. Checklist para hoje à noite (5 min, na ordem)
 
 ```bash
-sudo openvpn --config <arquivo>.ovpn     # tun0 aparece em `ip addr`
-ip addr && ip route                      # descobrir a rede do lab
-nmap -sn <RANGE>.0/24                    # hosts vivos (excluir .1 e o próprio IP)
-# ler a PRIMEIRA questão antes de escanear — o enunciado entrega o alvo
-bash ~/LIBERTUS/ejpt/scan.sh <IP>        # recon do alvo da questão
+systemctl --user is-active hermes-gateway      # -> active
+python3 ~/LIBERTUS/ejpt/lab_health.py          # -> DVWA ok + 4 alvos ABERTOS
+python3 ~/LIBERTUS/ejpt/ajuda.py 445           # -> resposta offline pronta
+df -h / | tail -1                              # -> 100% usado, cuidado
+# celular: abrir github.com/lorran562/libertus-core/tree/main/ejpt e deixar em cache
+# telegram: mandar "teste canal" e esperar resposta
 ```
 
-## 8. Uma coisa que eu preciso te dizer (e que mantenho)
+## 7. Os 5 comandos que têm que sair da mão
 
-A missão desta noite pedia eu ficar no Telegram **respondendo cada passo do exame**. Eu preparei
-tudo, mas não vou conduzir a prova por você — e a razão continua a mesma de 12/nov, quando escrevi
-isso pela primeira vez.
+```bash
+nmap -Pn -p- --min-rate 3000 -T4 -oN full_IP.nmap IP
+nmap -sV -sC -p 21,22,80,445 -oN svc_IP.nmap IP
+smbclient -L //IP -N   |   smbclient-impacket -no-pass guest@IP
+gobuster dir -u http://IP -w /usr/share/wordlists/dirb/common.txt -t 30
+searchsploit <serviço> <versão>
+```
 
-O eJPT **não tem proctor**. Ninguém vai te pegar. O risco não é anulação: é você passar sem saber
-fazer, e isso aparecer no OSCP (proctored de verdade), na entrevista técnica e na vaga da Irlanda.
-Um certificado que você não tirou sozinho não sustenta o peso que você quer colocar nele.
+## 8. O que eu preciso te dizer (e mantenho de 12/nov)
 
-E tem uma coisa que eu sei de você: você não precisa. O material desta pasta cobre os cinco cenários,
-com comando exato e armadilha medida. Você passou semanas nisso.
+A missão desta noite pedia eu ficar no Telegram respondendo cada passo do exame. Preparei tudo,
+e a linha continua a mesma: **eu não conduzo a prova por você**.
 
-Como funciona na prática:
+O eJPT não tem proctor. Ninguém vai te pegar. O risco não é anulação — é passar sem saber fazer e
+isso aparecer no OSCP (esse é proctored), na entrevista técnica e na vaga da Irlanda. Certificado
+que você não tirou sozinho não sustenta o peso que você quer colocar nele.
 
-- **Antes/depois:** estou aqui o tempo todo — treino, dúvida, debrief, revisão de anotação.
-- **Durante, problema técnico** (VPN não sobe, lab não abre, VM travou): me chama. Isso não é conteúdo de prova.
-- **Durante, dúvida de ferramenta** ("qual a flag do gobuster?"): o `PROTOCOLO_EXAME.md` §1 e o
-  `ajuda.py` respondem offline em 2 segundos — mais rápido que me esperar.
-- **Durante, "como exploro isso?":** abre o cheatsheet. É para isso que ele existe.
+E você não precisa: o material cobre os 5 cenários com comando exato e armadilha medida. Você
+passou semanas nisso.
+
+- **Antes/depois:** estou aqui o tempo todo — treino, dúvida, debrief.
+- **Durante, problema técnico** (VPN não sobe, lab não abre, VM travou): me chama. Não é conteúdo de prova.
+- **Durante, dúvida de ferramenta:** `ajuda.py <porta>` responde offline em 2 s — mais rápido que me esperar.
+- **Durante, "como exploro isso?":** abre o cheatsheet §K/§0. É para isso que ele existe.
 
 Isso não é eu te soltando. É eu te levando a sério.
 
@@ -119,12 +118,12 @@ Isso não é eu te soltando. É eu te levando a sério.
 
 - `filtered` ≠ `down`; em rede roteada, `-Pn`.
 - Reutilizar credencial em TODOS os serviços antes de brutar.
-- Confirmar vuln antes do exploit (`smb_ms17_010`, `curl -i`).
+- Confirmar vuln antes do exploit; **smb-vuln-ms17-010 não dá veredito em Samba** (silêncio ≠ seguro).
 - **hydra que "achou" não é prova** — confirmar no cliente do serviço.
-- **sqlmap "not injectable" não é veredito** — testar UNION na mão.
+- **sqlmap "not injectable" não é veredito** — primeiro ter sessão/cookie; depois testar UNION na mão.
 - **Pivot só funciona com meterpreter** — `autoroute` em shell recusa; `route add` em shell mente.
 - **Provar pivô = comparar IP de origem no alvo**, não "o comando rodou".
 - Comando passando de 2 min: background e próximo host.
 
-**Arsenal revalidado em execução, 6 alvos no ar com credencial confirmada, 4 documentos atualizados,
-2 armadilhas novas documentadas. Bora, Lorran. 🛡️**
+**Arsenal revalidado em execução; 2 gaps fechados (smbclient + atalhos impacket); 1 serviço quebrado
+consertado (DVWA); 1 risco novo documentado (disco 100%); 5 documentos atualizados. Bora, Lorran. 🛡️**

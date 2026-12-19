@@ -1,1 +1,5 @@
 recon/
+venv/
+__pycache__/
+*.pyc
+bin/

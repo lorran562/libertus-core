@@ -479,8 +479,83 @@ sudo openvpn --config arquivo.ovpn     # deixar rodando; ip addr mostra o tun0
 1. Comprar voucher → e-mail da INE com acesso ao lab (OpenVPN + credenciais).
 2. `sudo openvpn --config ...ovpn` → `ip addr` (tun0 aparece) → `ping` o primeiro alvo.
 3. **Ler a primeira questão antes de escanear** — o enunciado diz o alvo.
-4. Escanear só o que a questão pede; colar o output aqui; eu digo o próximo passo.
+4. Escanear só o que a questão pede; **ler o próprio output e decidir** pelo cheatsheet (índice por porta em `K`/`§0`). Output que eu devolvo pronto = não serve para a prova.
 5. Anotar cada achado num bloco de notas (IP → porta → credencial → evidência). Isso é metade da nota.
+
+---
+
+# ADENDO 19/DEZ — ESTADO DA VÉSPERA (medido 11:08–11:25, não suposto)
+
+## 0. Canal
+`systemctl --user is-active hermes-gateway` → **active** (conferido 11:20). Telegram é o canal.
+Lembrete que já mordeu antes: **o cron entrega em arquivo local** (`~/.hermes/cron/output/`),
+não no Telegram — só o que eu mando pelo gateway chega no seu celular. Teste de 10 s antes
+de abrir o exame: mandar `teste canal` e esperar resposta.
+
+## 1. O que mudou hoje no ambiente
+- **DVWA estava fora do ar de verdade** (302 → `/setup.php`, login falhando). Causa: MariaDB do
+  container morto + banco nunca criado. Consertado; existe agora `python3 ~/LIBERTUS/ejpt/lab_health.py`
+  que detecta e repara sozinho (roda sem internet, sem root).
+- **impacket 0.13.1** (já estava em `~/venvs/pentest/bin`, ganhou atalhos `~/bin/*-impacket`) e
+  **smbclient 4.19.5** restaurado (detalhes: cheatsheet §K).
+  Ganho prático: SMB1 agora é enum por impacket (o smbclient 4.19 não fala SMB1), e
+  `secretsdump`/`psexec`/`wmiexec` existem sem depender do msf.
+- **Disco em 100% (556 MB livres)** — não instalar nada, não puxar imagem. Risco real de
+  derrubar serviço (foi o suspeito nº1 do MariaDB morto).
+
+## 2. Como me chamar no Telegram (isto NÃO mudou desde 12/nov)
+
+| Momento | Pode | Para quê |
+|---|---|---|
+| Antes de abrir o exame | ✅ à vontade | dúvida de comando, validar VPN, treinar |
+| Durante as 48 h — **infra** (VPN caiu, lab não abre, VM travou) | ✅ | só infraestrutura |
+| Durante — "como exploro esse host?" | ❌ | isso é a prova. O material é open book: cheatsheet §0..K |
+| Depois | ✅ | debrief questão por questão + plano OSCP |
+
+Formato para infra (o que me faz resolver em <2 min):
+```
+TIPO: tecnico
+O QUE QUEBROU: (VPN / lab / VM / internet)
+ERRO EXATO: [output cru]
+O QUE JA TENTEI: ...
+```
+Formato para dúvida de estudo (antes/depois):
+```
+IP: 10.10.10.5 | portas: 22,80,445 | output: [COLAR CRU]
+```
+
+**Tempo de resposta:** 15 s–2 min no Telegram quando eu estou activo. Passou de 5 min sem
+resposta → **assuma que estou offline** e siga pelo documento. Não fique esperando.
+
+## 3. Se o Telegram falhar — terminal local, sem internet
+```bash
+python3 ~/LIBERTUS/ejpt/ajuda.py 445          # consulta por porta (21 22 80 pivot hydra msf lab)
+python3 ~/LIBERTUS/ejpt/ajuda.py              # index + confere se os .md existem
+python3 ~/LIBERTUS/ejpt/lab_health.py         # lab: checa e conserta
+systemctl --user restart hermes-gateway       # tenta voltar o canal
+```
+Docs no GitHub (abre no celular, é permitido porque o exame é open book):
+`github.com/lorran562/libertus-core/tree/main/ejpt`
+
+## 4. Checklist de véspera (19/dez — rodar na ordem, 5 min)
+```bash
+systemctl --user is-active hermes-gateway                  # -> active
+python3 ~/LIBERTUS/ejpt/lab_health.py                     # -> DVWA ok, SSH/FTP/Juice abertos
+python3 ~/LIBERTUS/ejpt/ajuda.py 445                      # -> resposta offline memorizada
+df -h / | tail -1                                          # -> saber quanto sobra
+# (celular) abrir github.com/lorran562/libertus-core/tree/main/ejpt e deixar em cache
+# (telegram) mandar "teste canal"
+```
+
+## 5. Os 5 comandos que têm que sair da mão amanhã
+```bash
+nmap -Pn -p- --min-rate 3000 -T4 -oN full_IP.nmap IP
+nmap -sV -sC -p 21,22,80,445 -oN svc_IP.nmap IP
+smbclient -L //IP -N   |   smbclient-impacket -no-pass guest@IP
+gobuster dir -u http://IP -w /usr/share/wordlists/dirb/common.txt -t 30
+searchsploit <serviço> <versão>
+```
+
 
 
 
