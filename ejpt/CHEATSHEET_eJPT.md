@@ -376,6 +376,12 @@ Quando ele cala: (a) servidor SMB1-only → usar `smb-security-mode`/`smb2-capab
 Sem nmap: `python3 ~/LIBERTUS/scripts/smb2_signing_probe.py IP [porta]` (stdlib; imprime o SecurityMode cru).
 Ler o bit: `smb2.lua negotiate_v2()` / `smb2-security-mode.nse`; origem: MS-SMB2 §2.2.3/§2.2.4.
 
+**Ler o log do ntlmrelayx (medido 19/dez — `evolucao/pesquisa_2026-12-19_relay-ntlm-ponta-a-ponta.md`)** `[19/dez]`
+- `SUCCEED [1]` é só o NTLM fechando — **não** é sessão usável. Veredito = **última** linha.
+- `SMB SessionError: 0xc0000022` = alvo exige signing (morte no TREE_CONNECT, DEPOIS do login). `DCERPC ... rpc_s_access_denied` (0x5) = sessão BOA, conta sem privilégio.
+- Prova real: `ntlmrelayx -i` → console em `127.0.0.1:11000` (`shares`, `use share`, `ls`, `get arq`). No alvo required o console ABRE mas `shares` vem VAZIO e `ls` = `No share selected`.
+- Rodando sem terminal: `sleep 86400 | ntlmrelayx.py ...` — com stdin EOF ele sai rc=0 na hora.
+
 
 **Enum anônimo de shares**
 ```bash

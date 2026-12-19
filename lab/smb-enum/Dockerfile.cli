@@ -1,0 +1,7 @@
+FROM alpine:3.20
+RUN apk add --no-cache samba samba-client tcpdump nmap python3 py3-pip py3-yaml bash jq git \
+ && pip install --break-system-packages --no-cache-dir impacket \
+ && git clone --depth 1 https://github.com/cddmp/enum4linux-ng /opt/enum4linux-ng \
+ && ln -s /opt/enum4linux-ng/enum4linux-ng.py /usr/local/bin/enum4linux-ng \
+ && chmod +x /opt/enum4linux-ng/enum4linux-ng.py
+ENTRYPOINT ["sleep", "infinity"]

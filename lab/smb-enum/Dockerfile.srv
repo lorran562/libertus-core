@@ -1,0 +1,15 @@
+FROM alpine:3.20
+RUN apk add --no-cache samba samba-client tcpdump \
+ && adduser -D -H analyst \
+ && (echo 'LabPass123!'; echo 'LabPass123!') | smbpasswd -a -s analyst \
+ && mkdir -p /srv/smb/publico /srv/smb/financeiro /srv/smb/rh \
+ && chown analyst /srv/smb/financeiro \
+ && echo "nota publica - nada sensivel" > /srv/smb/publico/leia-me.txt \
+ && echo "receita 2026: 1.234.567" > /srv/smb/financeiro/receita_2026.txt \
+ && echo "folha de pagamento" > /srv/smb/rh/salarios.txt
+COPY srv_entry.sh /srv_entry.sh
+COPY smb-legacy.conf /etc/samba/smb-legacy.conf
+COPY smb-modern.conf /etc/samba/smb-modern.conf
+RUN chmod +x /srv_entry.sh
+EXPOSE 445 139
+ENTRYPOINT ["/srv_entry.sh"]
