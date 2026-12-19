@@ -1,0 +1,33 @@
+{
+  "gerado_em": "2026-12-19T16:12:22+00:00",
+  "fonte_sessions_db": "/home/libertus/.hermes/state.db",
+  "exemplos_total": 442,
+  "de_conversas_reais": 410,
+  "curados_originais_adicionados": 32,
+  "pares_brutos": 414,
+  "duplicatas_removidas": 4,
+  "pulados": {
+    "user_curta_ou_injetada": 69
+  },
+  "redacoes_de_segredo": 43,
+  "chars_total": 879219,
+  "chars_medio": 1989,
+  "chars_max": 5418,
+  "categorias_heuristica_user": {
+    "outro": 205,
+    "pentest/lab": 102,
+    "identidade/meta": 58,
+    "infra/devops": 24,
+    "negocio/SHIELD": 16,
+    "firmware/RE": 5
+  },
+  "filtros": {
+    "min_user_chars": 12,
+    "min_assistant_chars": 80,
+    "max_user_chars": 1500,
+    "max_assistant_chars": 3500
+  },
+  "privacidade": "corpus contém conversa privada do Lorran; fica em corpus_local/ (gitignored); só script+manifest são versionados; segredos redigidos por regex + denylist local (.denylist.txt, gitignored)",
+  "sha256_out": "b86b46c647d8c714ad4388fb6e7a7a6b4b76552cd62a727f2bcf6327c99ee2ca",
+  "out_path": "/home/libertus/LIBERTUS/fine_tuning/corpus_local/dataset_real.jsonl"
+}

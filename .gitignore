@@ -75,3 +75,12 @@ lab/android/roblox/*.err
 *.env.save
 .env.*
 !.env.example
+
+# firmware-emu/lab — binarios compilados; reconstroem com `bash run_lab.sh`.
+# O fonte (libnvram.c, test_nvram.c, nvram.default) e o README sao versionados.
+firmware-emu/lab/*.so
+firmware-emu/lab/test_nvram
+
+# Corpus de fine-tuning (conversa privada do Lorran) e denylist de segredos — NUNCA versionar
+fine_tuning/corpus_local/
+fine_tuning/.denylist.txt
