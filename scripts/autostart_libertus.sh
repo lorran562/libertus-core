@@ -1,22 +1,28 @@
 #!/bin/bash
-# LIBERTUS Autostart — abre terminal com briefing matinal
+# LIBERTUS Autostart — inicia terminal com Hermes pronto pra usar
 
-sleep 3  # aguarda desktop carregar
+sleep 5  # aguarda desktop e rede carregarem
 
+cd ~/LIBERTUS
+
+# Atualiza o repositório silenciosamente
+git pull origin main --quiet 2>/dev/null
+
+# Abre terminal com Hermes
 gnome-terminal \
   --title="LIBERTUS" \
-  --geometry=100x30+100+100 \
+  --geometry=120x35 \
+  --working-directory="$HOME/LIBERTUS" \
   -- bash -c "
     echo ''
-    echo '╔══════════════════════════════════════════╗'
-    echo '║           L I B E R T U S               ║'
-    echo '║        Seu escudo digital — SHIELD       ║'
-    echo '╚══════════════════════════════════════════╝'
+    echo '╔══════════════════════════════════════════════════════════════╗'
+    echo '║                    L I B E R T U S                           ║'
+    echo '║              Seu escudo digital — SHIELD                     ║'
+    echo '║                                                              ║'
+    echo '║  Lorran, estou online e pronto.                              ║'
+    echo '╚══════════════════════════════════════════════════════════════╝'
     echo ''
-    python3 ~/LIBERTUS/scripts/morning_brief.py
-    echo ''
-    echo '----------------------------------------'
-    echo 'Para conversar: hermes chat'
-    echo '----------------------------------------'
-    exec bash
+    
+    # Inicia Hermes
+    exec hermes
   "

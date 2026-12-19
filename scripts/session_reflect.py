@@ -377,7 +377,15 @@ def reflexao_automatica(notas=None):
     # como ruído. Sem isso o modelo narra o loop e ignora o que foi produzido.
     if notas:
         contexto_parts.append("=== TRABALHO DESTA SESSÃO (informado por quem executou) ===")
-        contexto_parts.append(notas)
+        # Limite duro: notas = arquivo inteiro podem estourar o ITPM do fallback
+        # Groq (HTTP 413, ~7k tokens) e a reflexão morre em silêncio. Truncar é
+        # melhor que perder a sessão; o artefato entra resumido de qualquer forma.
+        LIMITE_NOTAS = 6000
+        if len(notas) > LIMITE_NOTAS:
+            contexto_parts.append(notas[:LIMITE_NOTAS])
+            contexto_parts.append(f"\n[... notas truncadas: {len(notas) - LIMITE_NOTAS} chars omitidos ...]")
+        else:
+            contexto_parts.append(notas)
         contexto_parts.append("")
 
     if artefato:
