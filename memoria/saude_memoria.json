@@ -1,33 +1,33 @@
 {
-  "quando": "2026-11-03T15:18:38",
+  "quando": "2026-12-20T07:52:23",
   "ok": true,
   "falhas": [],
-  "duracao_s": 94.1,
+  "duracao_s": 59.4,
   "checagens": {
     "chroma": {
       "ok": true,
-      "total": 5245,
+      "total": 7905,
       "detalhe": ""
     },
     "recall_limpo": {
       "ok": true,
       "n": 3,
       "duplicatas": 0,
-      "top": "supabase/sessoes/f33f5bee-5ac7-4e43-bb0f-0592fd4e62b6",
-      "similaridade": 65.5,
+      "top": "reflexao_20261020_1116_autoevolucao.md",
+      "similaridade": 67.1,
       "detalhe": ""
     },
     "recall_venv_poluido": {
       "ok": true,
       "n": 3,
       "duplicatas": 0,
-      "top": "supabase/sessoes/f33f5bee-5ac7-4e43-bb0f-0592fd4e62b6",
-      "similaridade": 65.5,
+      "top": "reflexao_20261020_1116_autoevolucao.md",
+      "similaridade": 67.1,
       "detalhe": ""
     },
     "despertar": {
       "ok": true,
-      "chars": 8793,
+      "chars": 8558,
       "detalhe": ""
     },
     "frescor": {
