@@ -911,6 +911,65 @@ Depois: login OK, SQLi page OK. **Faz isso antes de qualquer treino hoje** — n
 | D — SSH | 127.0.0.1:2222 | ✅ UP (`msfadmin:msfadmin`) |
 | E — Pivot | `pivot_up.sh` | ⏸ parado (subir se for treinar) |
 
+---
+
+# ADENDO 20/DEZ — ESTADO MEDIDO DO LAB (07:50–07:58) + 2 ARMADILHAS DE SINTAXE
+
+Rodado de novo na véspera, em execução real. Lab **estava com SSH/FTP/SMB parados** (containers
+exited) e subiu inteiro com `bash lab_up.sh` — sem baixar imagem, sem root.
+
+## Estado às 07:58
+
+| Alvo | Estado | Como medir |
+|---|---|---|
+| DVWA :8080 | ✅ 302 → login (admin:password) | `curl -s -o /dev/null -w "%{http_code}" localhost:8080` |
+| Juice Shop :3000 | ✅ 200 | `curl -s -o /dev/null -w "%{http_code}" localhost:3000` |
+| SSH :2222 | ✅ ABERTO (msfadmin:msfadmin) | `nc -z -w2 127.0.0.1 2222` |
+| FTP :2121 | ✅ ABERTO — hydra achou `msfadmin:msfadmin` às 07:52 | `hydra -l msfadmin -p msfadmin -s 2121 ftp://127.0.0.1 -f` |
+| SMB1 172.28.77.11 | ✅ UP — shares publico / financeiro / rh / IPC$ | `smbclient-impacket -no-pass guest@172.28.77.11` → `shares` |
+| SMB2 172.28.77.12 | ✅ UP (anonymous OK, tree connect negado) | `smbclient -L //172.28.77.12 -N` |
+| Pivot | ⏸ parado | `bash pivot_up.sh` (se for treinar; disco curto) |
+| Disco | ⚠️ **100% usado, 636 MB livres** | `df -h /` |
+
+## Armadilha 1 — `smbclient-impacket` não aceita `//IP/share`
+
+```bash
+smbclient-impacket //172.28.77.11/publico
+# [-] Connection error (//172.28.77.11/publico:445) Name or service not known   <-- ERRO
+```
+Ele trata a string toda como hostname. O certo é o formato `user@IP` e o share vira **comando**
+dentro do mini-shell:
+
+```bash
+smbclient-impacket -no-pass guest@172.28.77.11
+# prompt:  shares  ->  use publico  ->  ls  ->  get leia-me.txt
+```
+Isso é sintaxe de `smbclient` do Samba, não do impacket. Não misturar.
+
+## Armadilha 2 — `--script smb-vuln-ms17-010` calado contra Samba
+
+```
+nmap -Pn -p445 --script smb-vuln-ms17-010 172.28.77.11
+-> 445/tcp open microsoft-ds      (nada mais — sem "NOT VULNERABLE")
+```
+Com `-d`: `WARNING: the server appears to be Unix` e
+`STATUS_INVALID_HANDLE response received. This system is likely patched.`
+
+Leitura correta: **sem linha "VULNERABLE", não é o alvo** — mas isso *não* é prova de patch, é só
+"não confirmei". Em Windows de verdade o script devolve `VULNERABLE (ms17-010)`. O que fecha o
+diagnóstico é `nmap -p445 --script smb-security-mode,smb-os-discovery` + versão do SO.
+
+## Resultado dos outros testes do dia (mesma execução)
+
+```
+nmap -Pn -p 8080,3000,2222,2121 --version-light 127.0.0.1  -> 4 portas open (http-proxy, ppp, EtherNetIP-1, ccproxy-ftp)
+msfconsole -q -x "db_status; exit"                          -> Connected to msf. postgresql
+gobuster dir -u http://localhost:8080 -w wordlists/common.txt -> .gitignore, .htpasswd, config, docs, external (200/301/403)
+sqlmap -u "localhost:3000/rest/products/search?q=apple" --batch -> "all tested parameters do not appear to be injectable" (correto: app corrigido)
+searchsploit eternalblue                                   -> 3 exploits (42031.py, 42315.py, 42030.py)
+hydra ftp (2121)                                            -> login: msfadmin  password: msfadmin  (1s)
+```
+
 
 
 

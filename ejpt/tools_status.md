@@ -800,5 +800,52 @@ antes de instalar; ainda mais com disco cheio.
 `libertus_daemon.py` / `libertus_loop.py` rodando. Não religuei porque com o disco em 100%
 um daemon que escreve log contínuo é risco maior. Pendência para depois do exame.
 
+---
+
+# REVALIDAÇÃO 20/DEZ — 07:50 a 08:00 (véspera, dia da compra do voucher)
+
+Tudo abaixo rodou nesta máquina hoje. Nada aqui é `--version` puro.
+
+| Ferramenta | Versão hoje | Teste real de hoje | Status |
+|---|---|---|---|
+| nmap | 7.993 | `-Pn -p 8080,3000,2222,2121 --version-light 127.0.0.1` → 4 open; `--script smb-vuln-ms17-010` em 172.28.77.11 → sem linha VULNERABLE (Samba; ver adendo de CENARIOS) | ✅ |
+| msfconsole | 6.4.126-dev | `db_status` → Connected to msf. postgresql | ✅ |
+| hydra | 9.8dev | `-l msfadmin -p msfadmin -s 2121 ftp://127.0.0.1 -f` → **valid password found** em <1s | ✅ FTP/HTTP · ⚠️ sem SSH/RDP |
+| gobuster | (go de ~/go/bin) | `dir -u localhost:8080 -w wordlists/common.txt -t 10` → .gitignore / .htpasswd / config / docs / external | ✅ |
+| sqlmap | 1.8.12#pip (snap, avisa outdated) | `-u :3000/rest/products/search?q=apple --batch` → "not injectable" (correto; app corrigido) | ✅ executa e conclui |
+| netcat | OpenBSD 1.226 | `nc -z` nas portas do lab + banner grab :3000 | ✅ sem `-e` |
+| john | 1.9.0-jumbo (symlink ~/bin/john) | `--list=build-info` OK (AVX-512) | ✅ |
+| smbclient-impacket | impacket 0.13.1 | `-no-pass guest@172.28.77.11` + `shares` → publico, financeiro, rh, IPC$ | ✅ |
+| searchsploit | ~/bin/searchsploit | `searchsploit eternalblue` → 3 exploits (42031, 42315, 42030) | ✅ |
+
+## Duas armadilhas medidas hoje (já no cheatsheet §K)
+
+1. `smbclient-impacket //IP/share` → `Name or service not known`. Share vai como comando no mini-shell.
+2. `smb-vuln-ms17-010` em Samba imprime **nada** (nem "not vulnerable"); só com `-d` mostra
+   `likely patched`. Silêncio ≠ veredito.
+
+## Lab — 07:58 (subiu com `bash lab_up.sh`, sem root, sem download)
+
+| Alvo | Estado |
+|---|---|
+| DVWA :8080 | ✅ 302 (login OK, admin:password) |
+| Juice Shop :3000 | ✅ 200 |
+| SSH :2222 | ✅ ABERTO — msfadmin:msfadmin |
+| FTP :2121 | ✅ ABERTO — msfadmin:msfadmin (hydra confirmou) |
+| SMB legacy 172.28.77.11 (SMB1) | ✅ UP — shares publico/financeiro/rh/IPC$ |
+| SMB modern 172.28.77.12 (SMB2/3) | ✅ UP |
+| Pivot | ⏸ parado (`pivot_up.sh`) |
+| Disco | ⚠️ 100% usado, **636 MB livres** (era 562 MB; liberei 49 MB de `~/.cache/uv` + dezenas de MB em cache de build) |
+
+## Sistemas LIBERTUS
+
+- `hermes-gateway.service` → **active** (canal Telegram, PIDs de `telegram_bot.py` e `telegram_bot_rag.py` vivos)
+- `libertus-watchdog.service` → **active** (ontem estava dead; voltou sozinho)
+
+## Auto-crítica
+
+Gastei 3 tentativas de `smbclient-impacket` com a sintaxe errada antes de ler o `--help` do wrapper.
+Regra: wrapper novo → `--help` primeiro, 5 segundos, em vez de adivinhar sintaxe herdada do Samba.
+
 
 

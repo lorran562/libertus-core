@@ -556,6 +556,35 @@ gobuster dir -u http://IP -w /usr/share/wordlists/dirb/common.txt -t 30
 searchsploit <serviço> <versão>
 ```
 
+---
+
+# ADENDO 20/DEZ — VÉSPERA: CANAL, LAB E O QUE MUDOU
+
+Medido 07:50–08:00, com comando, não com memória:
+
+| Item | Estado agora | Comando de verificação |
+|---|---|---|
+| `hermes-gateway.service` (Telegram) | ✅ **active** | `systemctl --user is-active hermes-gateway` |
+| `libertus-watchdog.service` | ✅ **active** (ontem estava dead — voltou) | `systemctl --user is-active libertus-watchdog` |
+| `telegram_bot.py` + `telegram_bot_rag.py` | ✅ rodando (PIDs vivos) | `pgrep -af telegram_bot` |
+| DVWA / Juice Shop | ✅ 302 / 200 | `curl -o /dev/null -w "%{http_code}" localhost:8080` |
+| SSH 2222 / FTP 2121 / SMB 172.28.77.11-12 | ✅ ABERTOS (lab_up.sh rodado hoje) | `python3 ~/LIBERTUS/ejpt/lab_health.py` |
+| Disco | ⚠️ 100% usado, **636 MB livres** | `df -h /` |
+
+Canal Telegram **vivo e verificado nos dois lados**. Se a mensagem não voltar em ~2 min, o problema é
+o celular/rede do lado do Lorran antes de ser o servidor — checar `systemctl --user is-active hermes-gateway`
+antes de qualquer suposição.
+
+## Ordem de operação no dia (o que vale, curto)
+
+1. **Antes de abrir a prova** (5 min): `lab_health.py`, `systemctl --user is-active hermes-gateway`,
+   `python3 ~/LIBERTUS/ejpt/ajuda.py 445`, e mandar "teste canal" no Telegram.
+2. **Durante**: mensagem no formato da §2 — `IP: X | portas: 21,80,445 | output: [...]`.
+   `ajuda.py <porta>` responde offline em ~2 s e é mais rápido do que me esperar.
+3.Falha técnica (VPN da INE não sobe, VM travou, browser caiu) → me chama, isso não é conteúdo de prova.
+4. Regra que não muda: **eu não conduzo a prova por você** (§0). O canal serve para dúvida de
+   ferramenta, tradução do output e trave técnica — não para receber a resposta do exercício.
+
 
 
 

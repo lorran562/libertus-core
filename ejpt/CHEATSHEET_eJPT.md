@@ -1071,6 +1071,18 @@ Resultado real: shares **publico, financeiro, rh, IPC$** e `leia-me.txt` (29 byt
 
 > Pegadinha medida: `-port` do `smbclient.py` **só aceita 139 ou 445**
 > (`invalid choice: '4455'`). Porta fora do padrão → use `-target-ip` ou deixe pro smbclient nativo.
+>
+> Pegadinha medida (20/dez): **não** passa o share na linha de comando.
+> `smbclient-impacket //172.28.77.11/publico` → `Connection error (...:445) Name or service not known`
+> (ele engole `//IP/share` como se fosse hostname). O formato é `user@IP` e o share é comando
+> dentro do mini-shell: `shares` → `use publico` → `ls`. Confirmado hoje: shares **publico, financeiro,
+> rh, IPC$**.
+>
+> **`smb-vuln-ms17-010` calado não é veredito** (medido 20/dez no lab): contra Samba 4.19 ele
+> imprime só `445/tcp open microsoft-ds`, sem linha "not vulnerable". Com `-d` aparece
+> `WARNING: the server appears to be Unix` + `STATUS_INVALID_HANDLE ... likely patched`.
+> Em Python/Windows ele grita `VULNERABLE`. Leitura certa: **se não há linha VULNERABLE, não é o alvo**
+> — e este script sozinho nunca fecha diagnóstico; cruze com `nmap -p445 --script smb-security-mode`.
 
 ## K.3 — impacket: os comandos que caem na prova
 
