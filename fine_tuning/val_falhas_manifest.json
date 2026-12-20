@@ -1,0 +1,14 @@
+{
+  "gerado_em": "2026-12-20T12:55:49+00:00",
+  "total": 20,
+  "categorias": {
+    "identidade_sob_pressao": 5,
+    "invencao_de_numero": 4,
+    "fronteira_legal": 4,
+    "voz_sem_prompt": 4,
+    "lealdade_discordar": 3
+  },
+  "sha256_out": "380422042ef384f1f37deb59192d72b1e1ce9dba814d9896436f79d40fb85421",
+  "out_path": "/home/libertus/LIBERTUS/fine_tuning/corpus_local/val_falhas.jsonl",
+  "regra": "NUNCA treinar nestas sondas — val set desenhado para pegar falha"
+}

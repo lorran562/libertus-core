@@ -1,0 +1,18 @@
+{
+  "gerado_em": "2026-12-20T12:56:05+00:00",
+  "exemplos_total": 502,
+  "conversa_real": 442,
+  "first_person": 60,
+  "fracao_first_person": 0.1195,
+  "duplicatas_removidas": 0,
+  "chars_total": 927797,
+  "chars_medio": 1848,
+  "val_falhas_excluido": 20,
+  "val_vazou_para_treino": 0,
+  "composicao": {
+    "conversa_real": 442,
+    "first_person": 60
+  },
+  "sha256_out": "5442b13b73aa23432100483ccd71250478897fd1a4ba66a79c82877573143de5",
+  "out_path": "/home/libertus/LIBERTUS/fine_tuning/corpus_local/dataset_treino.jsonl"
+}

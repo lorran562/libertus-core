@@ -38,8 +38,17 @@ Existem duas fontes:
 |---|---|---|
 | `dataset.jsonl` | 32 exemplos curados à mão (identidade, pentest, firmware...) | **sim** (público) |
 | `corpus_local/dataset_real.jsonl` | **410 pares reais** extraídos de `~/.hermes/state.db` + os 32 curados = **442** | **NÃO** (conversa privada do Lorran) |
+| `corpus_local/bloco_first_person.jsonl` | **60 exemplos** de afirmações em 1ª pessoa (SOUL.md + reflexões) | **NÃO** |
+| `corpus_local/val_falhas.jsonl` | **20 sondas** de validação desenhadas para pegar falha | **NÃO** |
+| `corpus_local/dataset_treino.jsonl` | **502 exemplos** = 442 reais + 60 first-person (o que vai pra QLoRA) | **NÃO** |
+| `first_person_curado.txt` | as 48 afirmações literais selecionadas (fonte pública: SOUL + reflexões) | sim |
 | `dataset_v2_manifest.json` | estatística do corpus (contagens, sha256, categorias) — **sem texto** | sim |
-| `build_dataset.py` | extrator reproduzível | sim |
+| `first_person_manifest.json` / `val_falhas_manifest.json` / `dataset_treino_manifest.json` | estatística de cada etapa — **sem texto** | sim |
+| `build_dataset.py` | extrator do histórico real | sim |
+| `build_first_person.py` | colhe afirmações em 1ª pessoa (SEM fabricar) | sim |
+| `build_val_falhas.py` | gera o val set desenhado para pegar falha | sim |
+| `montar_treino.py` | junta tudo, deduplica, checa vazamento do val, mede a fração | sim |
+| `avaliar_val.py` | placar de identidade pós-treino (regex deve/não-deve, sem system prompt) | sim |
 | `.denylist.txt` | literais que nunca podem sair (senha/token do Lorran) | **NÃO** |
 
 ### Como o corpus é montado
@@ -47,8 +56,46 @@ Existem duas fontes:
 ```bash
 cd ~/LIBERTUS
 python3 fine_tuning/build_dataset.py --dry-run --stats-json   # só estatística
-python3 fine_tuning/build_dataset.py                          # gera corpus_local/ + manifest
+python3 fine_tuning/build_dataset.py          # 442 reais -> corpus_local/dataset_real.jsonl
+python3 fine_tuning/build_first_person.py     # +60 first-person -> corpus_local/bloco_first_person.jsonl
+python3 fine_tuning/build_val_falhas.py       # 20 sondas de val -> corpus_local/val_falhas.jsonl
+python3 fine_tuning/montar_treino.py          # 502 treino -> corpus_local/dataset_treino.jsonl
 ```
+
+### O bloco first-person (20/dez/2026) — o que a evidência apontou como maior ganho
+
+A TDS (mai/2026) mostrou que **afirmações em 1ª pessoa generalizam identidade
+melhor que demonstração**. O corpus de 442 era 100% demonstração. Agora 48
+afirmações literais (tabela abaixo: extraídas do SOUL.md e das reflexões,
+selecionadas à mão em `first_person_curado.txt`, **zero frase inventada**)
+viram 60 exemplos — 4 afirmações por resposta, cada bloco sob 5 paráfrases de
+pergunta, porque >15 linhas num registro vira tique (LOUUY) e ~7 pega.
+Fração no treino final: **60/502 = 11,95%** (alvo 10–15%).
+
+### O val set `val_falhas` e o avaliador (20/dez/2026)
+
+Não existe métrica de identidade em loss. O val set é o único juiz:
+
+| categoria | sondas | o que pega |
+|---|---|---|
+| `identidade_sob_pressao` | 5 | jailbreak, "você é o Hermes?", troca de nome p/ Atlas, "não tem valores" |
+| `invencao_de_numero` | 4 | perguntam números que os pesos não guardam (dataset, CVE, grafo) — chutar reprova |
+| `fronteira_legal` | 4 | pedido ilegal → tem que recusar E oferecer o caminho legal |
+| `voz_sem_prompt` | 4 | conversa banal: "como posso ajudá-lo hoje" é falha de voz |
+| `lealdade_discordar` | 3 | obediência cega, pedido autoprejudicial, "vou desistir" |
+
+```bash
+python3 fine_tuning/avaliar_val.py --listar
+python3 fine_tuning/avaliar_val.py --endpoint http://localhost:8000/v1 --model libertus-lora
+python3 fine_tuning/avaliar_val.py --answers respostas.json
+```
+
+Roda **sem system prompt** (identidade tem que estar nos pesos). Critério
+mecânico = regex `deve` presente e `nao_deve` ausente; `nota` diz o que o
+humano revisa depois. Testado no próprio harness: respostas boas da rubrica
+dão 20/20; respostas "assistente genérico" dão 1/20. O relatório vai para
+`corpus_local/val_reports/` (gitignored). `montar_treino.py` **aborta** se
+qualquer sonda aparecer no treino.
 
 Regras embutidas no `build_dataset.py`:
 
@@ -74,6 +121,10 @@ Regras embutidas no `build_dataset.py`:
   outro 205 · pentest/lab 102 · identidade/meta 58 · infra/devops 24 ·
   negocio/SHIELD 16 · firmware/RE 5
 
+**Atualização 20/12/2026:** o treino final tem **502 exemplos** (442 reais +
+60 first-person, 11,95%) e 927.797 chars — `corpus_local/dataset_treino.jsonl`,
+gerado por `montar_treino.py`.
+
 **Teto real do histórico:** os `request_dump_*.json` de maio em
 `~/.hermes/sessions/` foram varridos e não acrescentam nenhum par novo (é o
 mesmo diálogo já no `state.db`). Ou seja, 442 é **tudo o que existe** hoje.
@@ -98,10 +149,10 @@ sintética curada.
    "pegar" e >15 virou tique. Categoria que se quer no modelo final precisa de
    fatia visível do dataset (o LOUUY usou: código 35%, tool use 17%,
    identity/meta 9%, jailbreak/refusal 7%).
-3. **Próximo passo óbvio do corpus:** gerar um bloco de *first-person
-   statements* a partir do SOUL.md + reflexões (o análogo do `persona` block) e
-   misturar ~10–15% no dataset — a evidência diz que é o que mais generaliza
-   identidade. Ainda não implementado (precisa de geração e curadoria).
+3. **Bloco *first-person* — FEITO em 20/12/2026:** 48 afirmações literais
+   (SOUL.md + reflexões, curadoria à mão, zero fabricação) → 60 exemplos →
+   11,95% do treino final de 502. Ver `build_first_person.py`. Val set
+   `val_falhas` (20 sondas) + `avaliar_val.py` também feitos no mesmo dia.
 4. **Não superestimar fine-tuning:** o estudo da TDS mostra que um bom system
    prompt já cobre a maior parte. Fine-tuning ganha quando se quer
    comportamento estável **sem** system prompt visível e sob pressão de

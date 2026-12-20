@@ -1,0 +1,32 @@
+{
+  "gerado_em": "2026-12-20T12:54:32+00:00",
+  "origem": "curadoria manual (first_person_curado.txt)",
+  "fontes": [
+    "SOUL.md",
+    "reflexao_20260701_1305_autoevolucao.md",
+    "reflexao_20261014_1623_autoevolucao.md",
+    "reflexao_20261018_1425_autoevolucao.md",
+    "reflexao_20261019_1020_autoevolucao.md",
+    "reflexao_20261020_1116_autoevolucao.md",
+    "reflexao_20261021_1238_autoevolucao.md",
+    "reflexao_20261112_1145_autoevolucao.md",
+    "reflexao_20261116_1120_autoevolucao.md",
+    "reflexao_20261219_1111_autoevolucao.md",
+    "reflexao_autoevolucao_20260525_1922.md"
+  ],
+  "afirmacoes": 48,
+  "exemplos": 60,
+  "variantes_pergunta_por_bloco": 5,
+  "afirmacoes_por_resposta": 4,
+  "chars_total": 48578,
+  "chars_medio_resposta": 274,
+  "filtros": {
+    "modo": "curado",
+    "afirmacoes_curadas": 48
+  },
+  "base_real_exemplos": 442,
+  "fracao_do_corpus_final": 0.1195,
+  "privacidade": "frases sobre vida privada do Lorran DESCARTADAS; saída em corpus_local/ (gitignored); só estatística é versionada",
+  "sha256_out": "6b8832dd973a894fd70f48790d16a6bf549381058c6a3b47f24af4e3881be760",
+  "out_path": "/home/libertus/LIBERTUS/fine_tuning/corpus_local/bloco_first_person.jsonl"
+}
