@@ -585,6 +585,63 @@ antes de qualquer suposição.
 4. Regra que não muda: **eu não conduzo a prova por você** (§0). O canal serve para dúvida de
    ferramenta, tradução do output e trave técnica — não para receber a resposta do exercício.
 
+---
+
+# ADENDO 25/DEZ — VÉSPERA: CANAL, LAB E DISCO MEDIDOS (19:55–20:00)
+
+| Item | Estado agora | Comando de verificação |
+|---|---|---|
+| `hermes-gateway.service` (Telegram) | ✅ **active** | `systemctl --user is-active hermes-gateway` |
+| `libertus-watchdog.service` | ✅ **active** | `systemctl --user is-active libertus-watchdog` |
+| `telegram_bot.py` + `telegram_bot_rag.py` | ✅ rodando (PIDs 1864 e 1910) | `pgrep -af telegram_bot` |
+| DVWA / Juice Shop | ✅ 302 / 200 | `curl -s -o /dev/null -w "%{http_code}" localhost:8080` |
+| SSH 2222 / FTP 2121 / SMB .11 .12 .50 | ✅ ABERTOS (subiu com `lab_up.sh` hoje, sem root) | `python3 ~/LIBERTUS/ejpt/lab_health.py --check` |
+| Pivô | ✅ subiu, validado (origem 172.20.0.4 no log), **derrubado** | `bash ~/LIBERTUS/ejpt/pivot_up.sh [down]` |
+| Disco | ✅ **4,0 GB livres (96%)** — era 583 MB às 19:55 | `df -h /` |
+
+## 1. Como me chamar (não mudou desde 19/dez)
+
+```
+IP: X, portas abertas: 21,80,445
+Output:
+[COLAR CRU, sem resumir]
+```
+Para infra (o que eu resolvo em <2 min):
+```
+TIPO: tecnico
+O QUE QUEBROU: (VPN / lab / VM / internet)
+ERRO EXATO: [output cru]
+O QUE JA TENTEI: ...
+```
+
+## 2. Tempo de resposta
+15 s – 2 min no Telegram quando estou activo. Passou de 5 min → assuma offline e siga:
+`python3 ~/LIBERTUS/ejpt/ajuda.py <porta>` responde offline em ~2 s (mais rápido que eu).
+
+## 3. Se o Telegram falhar (tudo offline, já testado)
+```bash
+python3 ~/LIBERTUS/ejpt/ajuda.py 445
+python3 ~/LIBERTUS/ejpt/lab_health.py
+systemctl --user restart hermes-gateway
+```
+Docs no celular: `github.com/lorran562/libertus-core/tree/main/ejpt`
+
+## 4. Checklist de hoje à noite / amanhã cedo (5 min, na ordem)
+```bash
+systemctl --user is-active hermes-gateway libertus-watchdog   # -> active / active
+python3 ~/LIBERTUS/ejpt/lab_health.py --check                  # -> DVWA ok + SSH/FTP/SMB ABERTOS
+python3 ~/LIBERTUS/ejpt/ajuda.py 445                           # -> resposta offline pronta
+df -h / | tail -1                                              # -> 4 GB livres (96%)
+# celular: abrir github.com/lorran562/libertus-core/tree/main/ejpt e deixar em cache
+# telegram: mandar "teste canal" e esperar resposta
+```
+
+## 5. O que mudou desde 20/dez
+- Pivô revalidado ponta a ponta (era o único cenário sem prova fresca) — §E.1 do CENARIOS.
+- Disco liberou de 583 MB → 4,0 GB livres após subir/derrubar o lab de pivô (causa não identificada).
+- Duas armadilhas novas: `--wordlist=~/...` não expande tilde; hydra http-post-form segue
+  "achando" senha falsa em formulário com CSRF (DVWA).
+
 
 
 
