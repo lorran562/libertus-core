@@ -1,12 +1,12 @@
 {
-  "quando": "2026-12-20T07:52:23",
+  "quando": "2026-12-25T20:02:36",
   "ok": true,
   "falhas": [],
-  "duracao_s": 59.4,
+  "duracao_s": 40.1,
   "checagens": {
     "chroma": {
       "ok": true,
-      "total": 7905,
+      "total": 8270,
       "detalhe": ""
     },
     "recall_limpo": {
@@ -27,14 +27,14 @@
     },
     "despertar": {
       "ok": true,
-      "chars": 8558,
+      "chars": 9279,
       "detalhe": ""
     },
     "frescor": {
       "ok": true,
       "arquivo": "ultimo_index_supabase.json",
-      "horas": 0.0,
-      "detalhe": ""
+      "horas": 121.3,
+      "detalhe": "ocioso: maquina ligada ha 0.1h — desde a ultima indexacao (121h) ela ficou desligada"
     }
   }
 }

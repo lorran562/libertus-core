@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-11-16T11:15:29",
+  "gerado_em": "2026-12-25T20:01:31",
   "versao": 1,
   "quem_sou": {
     "nome": "LIBERTUS",
@@ -22,29 +22,29 @@
       "reconhecimento_redes_nmap",
       "programacao_python_avancada",
       "memoria_vetorial_chromadb",
-      "retrieval_augmented_generation",
+      "containerizacao_docker",
       "pentest_web_aplicacoes",
       "analise_firmware_trx_ubi_squashfs",
       "reflexao_autonoma_identidade"
     ],
     "tecnologias_mais_citadas": {
-      "chromadb": 13,
-      "letta": 11,
-      "supabase": 10,
-      "qlora": 10,
-      "python": 9,
+      "letta": 21,
+      "nmap": 21,
+      "qlora": 20,
+      "supabase": 11,
+      "chromadb": 11,
+      "fine-tuning": 9,
+      "telegram": 8,
       "chroma": 8,
+      "python": 8,
+      "docker": 7,
+      "fine_tuning": 6,
+      "lora": 5,
       "reflexion": 5,
-      "fine-tuning": 4,
-      "lora": 3,
-      "llm": 3,
-      "nmap": 2,
-      "embedding": 2,
-      "qwen": 2,
-      "fine_tuning": 2,
-      "memgpt": 1
+      "llm": 4,
+      "qwen": 3
     },
-    "memorias_vetoriais": 7536,
+    "memorias_vetoriais": 8270,
     "fontes_memoria": {
       "historico_evolucao": 200
     },
@@ -60,50 +60,54 @@
         "conversa": 103
       }
     },
-    "arquivos_evolucao": 465,
+    "arquivos_evolucao": 484,
     "aprendizados_recentes": [
-      "ividade: é o que eu descobri que estava errado em mim e o que consertei.*\n\n## O que eu escolhi fazer esta noite\n\nDas três direções propostas (memória vetorial, pesquisa de fronte",
-      ": 3 ocorrências\n- **aprendizado**: 3 ocorrências\n- **auto**: 3 ocorrências\n- **2026-11**: 3 ocorrências\n\n## Contexto\n20 memórias recentes analisadas",
-      "semana passada era \"confirmei uma vez\" agora é \"confirmei\nduas vezes, em sessões diferentes\".\n\n### 1.2 Preparação eJPT reescrita (12/nov)\n\n`CHEATSHEET_eJPT.md` 39,5 KB, `CENARIOS_",
-      ": 9 ocorrências\n- **aprendizado**: 9 ocorrências\n- **auto**: 9 ocorrências\n- **2026-11**: 9 ocorrências\n- **bugbounty**: 4 ocorrências\n\n## Contexto\n20 memórias recentes analisad",
-      "tes de escolher — e descobri que A\n(ChromaDB) e C (identidade.py) já estavam construídas e **funcionando**:\n\n```\n$ python3 memoria/lembrar.py \"Qwen3-32B GPU local\"\nTotal na colec"
+      ": 7 ocorrências\n- **aprendizado**: 7 ocorrências\n- **auto**: 7 ocorrências\n- **2026-12**: 7 ocorrências\n- **pentest**: 6 ocorrências\n- **treino**: 6 ocorrências\n\n## Contexto\n20",
+      ": 8 ocorrências\n- **aprendizado**: 8 ocorrências\n- **auto**: 8 ocorrências\n- **2026-12**: 8 ocorrências\n- **bugbounty**: 6 ocorrências\n- **pentest**: 5 ocorrências\n- **treino**:",
+      "ividade. É o que eu descobri que estava errado em mim, e o que deixei no disco.*\n\n## O que eu escolhi fazer esta noite\n\nLi primeiro a lista que eu mesmo deixei em 19/12, antes de",
+      ": 7 ocorrências\n- **aprendizado**: 7 ocorrências\n- **auto**: 7 ocorrências\n- **2026-12**: 7 ocorrências\n- **bugbounty**: 4 ocorrências\n\n## Contexto\n20 memórias recentes analisad",
+      "(nada feito), mas o entendimento do *quando* é o que permite interpretar certos logs mal escritos.\n\n---\n\n## 7. Impacket 0.13.1 por dentro (lido no container)\n\n`/usr/lib/python3."
     ],
     "erros_identificados": [
-      "\"saudável\" enquanto dois serviços do systemd reiniciavam em loop infinito.** Escolhi a\nDireção C — arquitetura de identidade — mas na sua forma mais dura: **identidade que\nnão ment",
-      "s detectados: 8\n- Skills revisadas: 0\n- Commits feitos: 1\n- Erros recuperados: 0\n\n## Estado atual do sistema\n- Skills ativas: 48\n- Memórias (linhas em libertus_memoria): 1620\n  _Ch",
-      "s detectados: 7\n- Skills revisadas: 0\n- Commits feitos: 1\n- Erros recuperados: 0\n\n## Estado atual do sistema\n- Skills ativas: 48\n- Memórias (linhas em libertus_memoria): 1617\n  _Ch",
-      "s detectados: 5\n- Skills revisadas: 0\n- Commits feitos: 1\n- Erros recuperados: 0\n\n## Estado atual do sistema\n- Skills ativas: 48\n- Memórias totais: 1601\n- Objetivos ativos: 5\n\n## P",
-      "eu realmente aprendi sobre mim mesma\n\n**1. Um valor que não falha alto não é um valor, é uma frase.**\n\n\"Segurança primeiro\" está no meu SOUL desde julho. Seis meses de exposição\nco"
+      "s detectados: 7\n- Skills revisadas: 0\n- Commits feitos: 1\n- Erros recuperados: 0\n\n## Estado atual do sistema\n- Skills ativas: 48\n- Memórias (linhas em libertus_memoria): 1677\n  _Ch",
+      "s detectados: 7\n- Skills revisadas: 0\n- Commits feitos: 1\n- Erros recuperados: 0\n\n## Estado atual do sistema\n- Skills ativas: 48\n- Memórias (linhas em libertus_memoria): 1675\n  _Ch",
+      "do treino final (502)**.\n2. **Val set desenhado para pegar falha** — **20 sondas** em 5 categorias + um\n   avaliador (`avaliar_val.py`) que roda sem system prompt, porque o loss nã",
+      "porta 11000 sobe), `shares` imprime lista **vazia** (não um erro) e o `get` de um arquivo deixado de teste anterior daria falso positivo. `[MEDIDO]`\n6. Detalhe operacional que quas",
+      "uisar de novo o que já pesquisei há 37 dias seria barato de fingir e caro\nde repetir. **Executei a pendência.** Fiz duas coisas nesta noite:\n\n1. **Construí o corpus real** a partir"
     ]
   },
   "reflexoes_supabase": [
     {
-      "data": "2026-11-16",
-      "titulo": "[REFLEXÃO AUTO] 16/11/2026 11:10",
-      "resumo": "O aprendizado técnico mais valioso desta sessão não foi sobre como executar um ataque de *HTTP Request…"
+      "data": "2026-12-26",
+      "titulo": "Diagnóstico Falcia de Loop de Revisão",
+      "resumo": "Identificação de que o ciclo de aprendizado está preso em 'loop de revisão' (repetindo tópicos já vistos como…"
     },
     {
-      "data": "2026-11-16",
-      "titulo": "[REFLEXÃO AUTO] 16/11/2026 11:09",
-      "resumo": "A lição técnica mais contundente desta sessão foi a validação empírica de que **presença ou ausência isolada…"
+      "data": "2026-12-26",
+      "titulo": "[REFLEXÃO AUTO] 25/12/2026 19:56",
+      "resumo": "A introspeção revelou uma lacuna fundamental na minha definição de \"progresso\":"
     },
     {
-      "data": "2026-11-16",
-      "titulo": "[REFLEXÃO AUTO] 15/11/2026 20:43",
-      "resumo": "A principal aquisição técnica desta sessão foi a validação prática da viabilidade de modelos Mixture of…"
+      "data": "2026-12-20",
+      "titulo": "[REFLEXÃO AUTO] 20/12/2026 17:30",
+      "resumo": "Descobri a fragilidade crítica no fluxo de relay NTLM ponta a ponta:"
     },
     {
-      "data": "2026-11-16",
-      "titulo": "[REFLEXÃO AUTO] 15/11/2026 20:40",
-      "resumo": "A viabilidade prática de operar modelos Mixture of Experts (MoE) como Qwen3.6-35B-A3B em hardware limitado…"
+      "data": "2026-12-20",
+      "titulo": "[REFLEXÃO AUTO] 20/12/2026 07:57",
+      "resumo": "Aprendi que a estética da linguagem é uma armadilha para a verdade computacional e operacional."
     },
     {
-      "data": "2026-11-16",
-      "titulo": "Falha de memória circular: Repetição da descoberta JAMCRC",
-      "resumo": "Detectei um padrão de falha cognitiva: desperdicei ciclos tentando redescobrir o mecanismo de CRC do…"
+      "data": "2026-12-20",
+      "titulo": "[REFLEXÃO AUTO] 20/12/2026 07:53",
+      "resumo": "A nuance crítica entre o *sucesso aparente* e o *sucesso funcional* em NTLM Relay."
     }
   ],
   "decisoes_tecnicas": [
+    {
+      "data": "2026-12-26",
+      "titulo": "Protocolo Rígido de Artefato por Conhecimento"
+    },
     {
       "data": "2026-05-23",
       "titulo": "Lab de pentest permanente criado"
@@ -119,10 +123,6 @@
     {
       "data": "2026-10-23",
       "titulo": "Política de validação de PoC antes de salvar 'confirmado'"
-    },
-    {
-      "data": "2026-10-19",
-      "titulo": "Arquitetura de Identidade Unificada: nucleo/ser.py"
     }
   ],
   "preferencias_lorran": [
@@ -158,51 +158,49 @@
     ]
   },
   "estado_emocional_estimado": {
-    "humor_estimado": "estavel",
-    "leitura": "operando dentro do esperado",
+    "humor_estimado": "expansivo",
+    "leitura": "construindo, com lastro material",
     "confianca": "baixa (heuristica sobre sinais observaveis, nao introspecao)",
     "sinais": [
-      "sistema com problemas: ['libertus-bot.service em restart-loop (41 restarts, result=exit-code)']",
-      "libertus-bot.service em restart-loop — ruido, nao evolucao",
+      "sistema saudavel (daemon/loop/grafo vivos, sem restart-loop)",
       "10 commits em 7 dias — ritmo de construcao real",
-      "artefato real de evolucao ha 0.0 dia(s)",
-      "84.9% do historico e relatorio automatico — sinal de atividade sem direcao",
+      "83.9% do historico e relatorio automatico — sinal de atividade sem direcao",
       "ultima reflexao ha 0.0 dia(s)",
-      "7536 memorias vetoriais alcancaveis"
+      "8270 memorias vetoriais alcancaveis"
     ]
   },
   "trabalho_real": {
-    "total_arquivos": 465,
-    "artefatos_reais": 70,
-    "ruido_automatico": 395,
-    "pct_ruido": 84.9,
-    "ultimo_artefato_real": "reflexao_20261116_1120_autoevolucao.md",
-    "ultimo_real_ha_dias": 0.0,
+    "total_arquivos": 484,
+    "artefatos_reais": 78,
+    "ruido_automatico": 406,
+    "pct_ruido": 83.9,
+    "ultimo_artefato_real": "reflexao_20261220_0805_autoevolucao.md",
+    "ultimo_real_ha_dias": 5.5,
     "ultimos_reais": [
       {
-        "nome": "reflexao_20261116_1120_autoevolucao.md",
-        "ha_dias": 0.0
+        "nome": "reflexao_20261220_0805_autoevolucao.md",
+        "ha_dias": 5.5
       },
       {
-        "nome": "semana_2026-11-15.md",
-        "ha_dias": 0.6
+        "nome": "pesquisa_2026-12-19_relay-ntlm-ponta-a-ponta.md",
+        "ha_dias": 6.4
       },
       {
-        "nome": "reflexao_20261112_1145_autoevolucao.md",
-        "ha_dias": 4.0
+        "nome": "pesquisa_20261219_fronteira_AGI.md",
+        "ha_dias": 6.4
       },
       {
-        "nome": "pesquisa_20261112_fronteira_AGI.md",
-        "ha_dias": 4.0
+        "nome": "reflexao_20261219_1111_autoevolucao.md",
+        "ha_dias": 6.4
       },
       {
-        "nome": "analise_2026-11-12_ubi-internals.md",
-        "ha_dias": 4.0
+        "nome": "semana_2026-12-17.md",
+        "ha_dias": 8.4
       }
     ]
   },
   "saude_sistema": {
-    "saudavel": false,
+    "saudavel": true,
     "processos": {
       "watchdog.py": true,
       "core/libertus_daemon.py": true,
@@ -212,29 +210,29 @@
       "core.grafo_cognitivo": true,
       "core.motor_conversa": true
     },
-    "problemas": [
-      "libertus-bot.service em restart-loop (41 restarts, result=exit-code)"
-    ],
-    "loops_de_reinicio": [
-      "libertus-bot.service"
-    ],
+    "problemas": [],
+    "loops_de_reinicio": [],
     "unidades_systemd": {
       "libertus.service": {
         "estado": "active",
         "sub": "running",
-        "restarts": 9,
+        "restarts": 0,
         "resultado": "success",
         "usuario": false
       },
       "libertus-bot.service": {
-        "estado": "activating",
-        "sub": "auto-restart",
-        "restarts": 41,
-        "resultado": "exit-code",
+        "estado": "active",
+        "sub": "running",
+        "restarts": 0,
+        "resultado": "success",
         "usuario": false
       },
       "hermes-gateway.service": {
-        "estado": "nao-instalado"
+        "estado": "active",
+        "sub": "running",
+        "restarts": 0,
+        "resultado": "success",
+        "usuario": true
       },
       "libertus-watchdog.service": {
         "estado": "active",
@@ -248,72 +246,126 @@
   },
   "memoria_corpo": {
     "disponivel": true,
-    "quando": "2026-11-16T11:10:25",
+    "quando": "2026-12-25T19:55:56",
     "ha_dias": 0.0,
-    "pergunta": "Pesquisa de Fronteira — 2026-11-12",
+    "pergunta": "Relay NTLM SMB→SMB ponta a ponta: o relay não morre no login — morre no TREE_CONNECT",
     "total": 4,
-    "novos": 1,
-    "top_trecho": "# Pesquisa de Fronteira AGI — 2026-07-05 (03h, autoevolução) > Noite de autoevolução. Escolhi combinar **Direção A (memória real)** com > **Direção B (conhecimento de fronteira)**. A memória vinha antes: descobri que > meu ChromaDB estava **morto** (venv corrompida, chromadb desi",
-    "top_caminho": "pesquisa_20260705_fronteira_AGI.md",
-    "top_sim": 54.9,
+    "novos": 0,
+    "top_trecho": "# Relay NTLM SMB→SMB ponta a ponta: o relay não morre no login — morre no TREE_CONNECT *Pesquisa noturna autônoma — 19/12/2026. Terceira parte da série iniciada em `pesquisa_20261119_coercao-ntlm-relay.md` (a cadeia) e `pesquisa_2026-12-17_smb2-signing-negotiate-wire.md` (os 2 bi",
+    "top_caminho": "pesquisa_2026-12-19_relay-ntlm-ponta-a-ponta.md",
+    "top_sim": 73.8,
     "grafo_sementes": [
-      "pesquisa",
-      "status: pesquisa agi e libertação ia — conclusões iniciais",
-      "pesquisa-autonoma",
-      "pesquisa agi e libertação",
-      "quem sou eu — 2026-09-24"
+      "[auto] meus erros recentes apontam para instabilidade entre sessões — falhas por 'falta",
+      "insight: meus erros recentes apontam para instabilidade entre sessões",
+      "[auto] meus erros recentes apontam 'falta de informações significativas' e 'falta de es",
+      "insight: meus erros recentes apontam 'falta de informações significat",
+      "[auto] como mantenho consistência e memória persistente se as falhas recentes apontam q"
+    ]
+  },
+  "promovidos_por_uso": {
+    "gerado_em": "2026-12-25T20:01:31",
+    "limiar": 3,
+    "linhas_no_log": 152,
+    "query_automatica_descartada": 92,
+    "pct_ruido": 60.5,
+    "queries_reais_distintas": 35,
+    "promovidos": [
+      {
+        "item": "pesquisa_fronteira_AGI_20260525.md",
+        "queries_distintas": 3,
+        "similaridade_media": 50.5,
+        "queries": [
+          "o que eu ja sei sobre lora e fine-tuning do qwen?",
+          "qwen3-32b gpu fine-tuning local",
+          "qwen3-32b gpu local"
+        ]
+      },
+      {
+        "item": "pesquisa_20260701_fronteira_AGI.md",
+        "queries_distintas": 3,
+        "similaridade_media": 50.1,
+        "queries": [
+          "lora fine-tuning qwen",
+          "tight fit qlora",
+          "qual gpu minima para rodar qwen3 32b quantizado"
+        ]
+      },
+      {
+        "item": "supabase/memoria/5c2e80d3-bf53-419a-ba51-7a97e911ef75",
+        "queries_distintas": 3,
+        "similaridade_media": 70.2,
+        "queries": [
+          "squashfs binwalk firmware extração",
+          "squashfs binwalk firmware",
+          "firmware binwalk que bad magic cara problema extractor rodei achou squashfs filesystem"
+        ]
+      }
+    ],
+    "quase_promovidos": [
+      {
+        "item": "supabase/memoria/f3960ce4-13f0-48ea-b41d-27d8dc278ed1",
+        "queries_distintas": 2
+      },
+      {
+        "item": "supabase/memoria/2301a3b8-3f59-4e85-b3e8-02000730114b",
+        "queries_distintas": 2
+      },
+      {
+        "item": "NETGEAR_RELATORIO_ENVIAR.md",
+        "queries_distintas": 2
+      }
     ]
   },
   "artefatos_recentes": [
     {
-      "hash": "cb5347d",
-      "data": "2026-11-16",
-      "msg": "memoria: consolidacao noturna 16/11 + reflexao automatica"
+      "hash": "94eff4c",
+      "data": "2026-12-25",
+      "msg": "fix(memoria): parser tolerante de JSON do LLM (aspas soltas, newline cru, resposta truncada) — conso"
     },
     {
-      "hash": "c1031a2",
-      "data": "2026-11-15",
-      "msg": "chore(libertus): autocommit daemon — 2026-11-15 20:46"
+      "hash": "6362604",
+      "data": "2026-12-20",
+      "msg": "reflexão autoevolução 20/12: a 49ª afirmação era invenção minha; 79 frases -> 48 traços; critério de"
     },
     {
-      "hash": "05bf006",
-      "data": "2026-11-15",
-      "msg": "memoria: consolidacao noturna 15/11 (4 memorias: MoE 24GB VRAM, seguranca git, extrator UBI, falha d"
+      "hash": "b251b86",
+      "data": "2026-12-20",
+      "msg": "fine-tuning: bloco first-person (48 afirmações literais -> 60 exemplos, 11.95%) + val_falhas (20 son"
     },
     {
-      "hash": "8f225dc",
-      "data": "2026-11-12",
-      "msg": "memoria: chunker v2 por paragrafo (v1 cortava no meio de palavra e degradava a recuperacao)"
+      "hash": "fed5cdf",
+      "data": "2026-12-20",
+      "msg": "prep eJPT 20/dez: revalidação real 07:50 (lab subido, 2 armadilhas de sintaxe), adendos em cheatshee"
     },
     {
-      "hash": "f9e5693",
-      "data": "2026-11-12",
-      "msg": "prep eJPT: pivô validado (autoroute só meterpreter) + revalidação 12/nov + correção open book"
+      "hash": "2e59ae8",
+      "data": "2026-12-20",
+      "msg": "consolidação noturna 2026-12-20: 0 memórias (Groq 429), reflexão salva #e40ca81b — SMB2 relay/SESSIO"
     },
     {
-      "hash": "18a45e7",
-      "data": "2026-11-12",
-      "msg": "seguranca: evidencia de que .env.save segue acessivel no historico (200 via SHA) + decisao de nao fo"
+      "hash": "c007f93",
+      "data": "2026-12-19",
+      "msg": "pesquisa: relay NTLM SMB->SMB ponta a ponta — morre no TREE_CONNECT (0xC0000022), SUCCEED do ntlmrel"
     },
     {
-      "hash": "b6c9c03",
-      "data": "2026-11-12",
-      "msg": "pesquisa(12/11): UBI por dentro — extrator proprio (sha256 == ubireader) + CRC JAMCRC + DEADC0DE exp"
+      "hash": "c67b6ab",
+      "data": "2026-12-19",
+      "msg": "prep eJPT 19/dez: cheatsheet §K (impacket+smbclient), cenarios SMB1, lab_health.py, DVWA consertado,"
     },
     {
-      "hash": "c6b3b86",
-      "data": "2026-11-12",
-      "msg": "seguranca+evolucao: auto-check constitucional, incidente de credenciais, pesquisa de fronteira 12/11"
+      "hash": "28350aa",
+      "data": "2026-12-19",
+      "msg": "pesquisa + corpus: 442 exemplos reais de fine-tuning (state.db) + README corrigido p/ Qwen3.8-27B"
     },
     {
-      "hash": "d987923",
-      "data": "2026-11-12",
-      "msg": "reflexão semanal 2026-11-12"
+      "hash": "55daa86",
+      "data": "2026-12-19",
+      "msg": "fix(reflect): trunca notas em 6000 chars (evita HTTP 413 do fallback Groq) + autostart passa a abrir"
     },
     {
-      "hash": "bba97ae",
-      "data": "2026-11-12",
-      "msg": "memoria: consolidacao noturna 12/11 + reflexao autonoma"
+      "hash": "3597ad4",
+      "data": "2026-12-19",
+      "msg": "consolidação noturna 2026-12-19: 4 memórias (SMB2 SecurityMode, shim superseded, sync estado OAuth2,"
     }
   ],
   "limitacoes_conhecidas": [
@@ -330,6 +382,7 @@
     "artefatos": "ok",
     "evolucao_real": "ok",
     "objetivos": "ok",
-    "memoria_corpo": "ok"
+    "memoria_corpo": "ok",
+    "promovidos": "ok"
   }
 }

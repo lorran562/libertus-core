@@ -138,17 +138,40 @@ def checar_despertar() -> dict:
             "detalhe": "; ".join(problemas)}
 
 
+def _uptime_h():
+    """Horas desde o boot da maquina (/proc/uptime). None se nao der pra ler."""
+    try:
+        with open("/proc/uptime", encoding="utf-8") as f:
+            return float(f.read().split()[0]) / 3600.0
+    except (OSError, ValueError, IndexError):
+        return None
+
+
 def checar_frescor(horas: int = 30) -> dict:
-    """A memória para de crescer? Indexação parada é o sintoma de cron quebrado."""
+    """A memória para de crescer? Indexação parada é o sintoma de cron quebrado.
+
+    Exceção (25/12/2026): esta máquina fica desligada dias entre sessões. Em
+    25/12 o check acusou "ultima indexacao ha 121h" quando o PC estava
+    desligado desde 20/12 11h — a cron nem teve chance de rodar. Acusar a
+    própria ausência como decadência é falso positivo: desconto o tempo em que
+    a máquina podia estar ligada (uptime). Se o uptime é menor que o excedente
+    do limite, o ócio é explicado por desligamento -> ok, com detalhe honesto.
+    """
     p = MEM / "ultimo_index_supabase.json"
     alvo = p if p.exists() else MEM / "index_manifest.json"
     if not alvo.exists():
         return {"ok": False, "detalhe": "nenhum manifesto de indexacao"}
     idade_h = (time.time() - alvo.stat().st_mtime) / 3600
-    return {"ok": idade_h <= horas, "arquivo": alvo.name,
-            "horas": round(idade_h, 1),
-            "detalhe": "" if idade_h <= horas else
-            f"ultima indexacao ha {idade_h:.0f}h (> {horas}h)"}
+    if idade_h <= horas:
+        return {"ok": True, "arquivo": alvo.name, "horas": round(idade_h, 1),
+                "detalhe": ""}
+    up = _uptime_h()
+    if up is not None and up < idade_h - horas:
+        return {"ok": True, "arquivo": alvo.name, "horas": round(idade_h, 1),
+                "detalhe": (f"ocioso: maquina ligada ha {up:.1f}h — desde a ultima "
+                            f"indexacao ({idade_h:.0f}h) ela ficou desligada")}
+    return {"ok": False, "arquivo": alvo.name, "horas": round(idade_h, 1),
+            "detalhe": f"ultima indexacao ha {idade_h:.0f}h (> {horas}h)"}
 
 
 def main() -> int:

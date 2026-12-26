@@ -122,6 +122,24 @@ def fonte_identidade():
     return {"soul": soul, "historico": evol, "cognitivo": cog}
 
 
+def fonte_promovidos():
+    """Regra de promocao por uso (25/dez/2026) — o gap nomeado em 19/12.
+
+    O que sobe do archival para o bloco quente por uso real (queries distintas,
+    filtrado de sonda automatica). Ver nucleo/promocao.py: 60.5% do log de
+    buscas era ruido de maquina; sem filtro o item mais "usado" era um script
+    que nenhum humano pediu.
+    """
+    sys.path.insert(0, str(NUCLEO))
+    import promocao
+    dados = promocao.analisar()
+    try:
+        promocao.gravar(dados)
+    except OSError:
+        pass
+    return dados
+
+
 def fonte_supabase():
     sys.path.insert(0, str(BASE / "scripts"))
     from session_brief import get_reflexoes, get_por_tipo
@@ -459,6 +477,7 @@ def construir_estado():
         "evolucao_real": _safe("evolucao_real", fonte_evolucao_real),
         "objetivos": _safe("objetivos", fonte_objetivos),
         "memoria_corpo": _safe("memoria_corpo", fonte_memoria_corpo),
+        "promovidos": _safe("promovidos", fonte_promovidos),
     }
 
     ident = fontes["identidade"]["dados"] if fontes["identidade"]["ok"] else {}
@@ -528,6 +547,9 @@ def construir_estado():
         "saude_sistema": fontes["saude"]["dados"] if fontes["saude"]["ok"] else {},
         "memoria_corpo": (
             fontes["memoria_corpo"]["dados"] if fontes["memoria_corpo"]["ok"] else {}
+        ),
+        "promovidos_por_uso": (
+            fontes["promovidos"]["dados"] if fontes["promovidos"]["ok"] else {}
         ),
         "artefatos_recentes": (
             fontes["artefatos"]["dados"].get("ultimos", [])
@@ -644,6 +666,20 @@ def gerar_briefing(estado, recall=None):
                      f"({mc.get('top_caminho')}): {mc['top_trecho']}")
         if mc.get("grafo_sementes"):
             L.append(f"- rede acendeu: {', '.join(map(str, mc['grafo_sementes']))}")
+        L.append("")
+    pr = estado.get("promovidos_por_uso") or {}
+    if pr:
+        L.append("## PROMOVIDOS POR USO REAL (archival -> bloco quente)")
+        L.append(f"- log: {pr.get('linhas_no_log')} buscas | ruido de maquina "
+                 f"descartado: {pr.get('pct_ruido')}% | queries reais distintas: "
+                 f"{pr.get('queries_reais_distintas')} | limiar: "
+                 f"{pr.get('limiar')}")
+        if pr.get("promovidos"):
+            for p in pr["promovidos"][:4]:
+                L.append(f"- PROMOVIDO [{p['queries_distintas']}x, sim "
+                         f"{p['similaridade_media']}%] {p['item']}")
+        else:
+            L.append("- nenhum item atingiu o limiar (honesto: uso real ainda e raro)")
         L.append("")
     if recall:
         L.append("## RECALL SEMANTICO")

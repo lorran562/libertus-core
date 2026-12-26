@@ -1,0 +1,54 @@
+{
+  "gerado_em": "2026-12-25T20:04:21",
+  "limiar": 3,
+  "linhas_no_log": 158,
+  "query_automatica_descartada": 95,
+  "pct_ruido": 60.1,
+  "queries_reais_distintas": 35,
+  "promovidos": [
+    {
+      "item": "pesquisa_fronteira_AGI_20260525.md",
+      "queries_distintas": 3,
+      "similaridade_media": 50.5,
+      "queries": [
+        "o que eu ja sei sobre lora e fine-tuning do qwen?",
+        "qwen3-32b gpu fine-tuning local",
+        "qwen3-32b gpu local"
+      ]
+    },
+    {
+      "item": "pesquisa_20260701_fronteira_AGI.md",
+      "queries_distintas": 3,
+      "similaridade_media": 50.1,
+      "queries": [
+        "lora fine-tuning qwen",
+        "tight fit qlora",
+        "qual gpu minima para rodar qwen3 32b quantizado"
+      ]
+    },
+    {
+      "item": "supabase/memoria/5c2e80d3-bf53-419a-ba51-7a97e911ef75",
+      "queries_distintas": 3,
+      "similaridade_media": 70.2,
+      "queries": [
+        "squashfs binwalk firmware extração",
+        "squashfs binwalk firmware",
+        "firmware binwalk que bad magic cara problema extractor rodei achou squashfs filesystem"
+      ]
+    }
+  ],
+  "quase_promovidos": [
+    {
+      "item": "supabase/memoria/f3960ce4-13f0-48ea-b41d-27d8dc278ed1",
+      "queries_distintas": 2
+    },
+    {
+      "item": "supabase/memoria/2301a3b8-3f59-4e85-b3e8-02000730114b",
+      "queries_distintas": 2
+    },
+    {
+      "item": "NETGEAR_RELATORIO_ENVIAR.md",
+      "queries_distintas": 2
+    }
+  ]
+}
