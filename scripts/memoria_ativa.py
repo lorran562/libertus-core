@@ -330,6 +330,118 @@ def get_loop_log(linhas=50):
 
 # ── Núcleo: EU DECIDO ─────────────────────────────────────────────────────────
 
+def _reparar_json(texto):
+    """Repara JSON quebrado vindo de LLM (Groq/Qwen): aspas duplas NÃO escapadas
+    dentro de strings, quebras de linha cruas dentro de strings e vírgulas
+    sobrando. Sem isso a consolidação noturna salva 0 memórias em silêncio
+    (erro real de 25/12: `Expecting ',' delimiter` em char 1101)."""
+    saida = []
+    dentro = False
+    i = 0
+    n = len(texto)
+    while i < n:
+        c = texto[i]
+        if not dentro:
+            if c == '"':
+                dentro = True
+                saida.append(c)
+            else:
+                saida.append(c)
+            i += 1
+            continue
+        # dentro de string
+        if c == '\\':
+            saida.append(c)
+            if i + 1 < n:
+                saida.append(texto[i + 1])
+                i += 2
+            else:
+                i += 1
+            continue
+        if c == '"':
+            # é fechamento de string ou aspas soltas dentro do valor?
+            # olha o próximo caractere significativo
+            j = i + 1
+            while j < n and texto[j] in ' \t\r\n':
+                j += 1
+            prox = texto[j] if j < n else ''
+            if prox in (',', '}', ']', ':'):
+                dentro = False
+                saida.append(c)
+            elif prox == '':
+                dentro = False
+                saida.append(c)
+            else:
+                saida.append('\\"')  # aspas interna -> escapa
+            i += 1
+            continue
+        if c == '\n':
+            saida.append('\\n')
+            i += 1
+            continue
+        if c == '\t':
+            saida.append('\\t')
+            i += 1
+            continue
+        if c == '\r':
+            i += 1
+            continue
+        saida.append(c)
+        i += 1
+    resultado = ''.join(saida)
+    # vírgula sobrando antes de fechar
+    import re as _re
+    resultado = _re.sub(r',\s*([}\]])', r'\1', resultado)
+    # strings/objetos abertos no fim (resposta cortada por max_tokens)
+    if dentro:
+        resultado += '"'
+    # fecha o array se ficou truncado
+    abertos = resultado.count('[') - resultado.count(']')
+    fecha = ''
+    try:
+        while resultado.count('{') > resultado.count('}'):
+            resultado += '}'
+        for _ in range(max(0, abertos)):
+            resultado += ']'
+    except Exception:
+        pass
+    return resultado
+
+
+def _parse_array_json(resposta):
+    """Devolve lista de dicts a partir da resposta do LLM, tolerando lixo ao redor."""
+    import re
+    if not resposta:
+        return []
+    txt = resposta.strip()
+    m = re.search(r'\[[\s\S]*\]', txt)
+    if m:
+        txt = m.group(0)
+    elif '[' in txt:
+        txt = txt[txt.index('['):]
+    for candidato in (txt, _reparar_json(txt)):
+        try:
+            dados = json.loads(candidato)
+            if isinstance(dados, dict):
+                dados = [dados]
+            if isinstance(dados, list):
+                return [d for d in dados if isinstance(d, dict)]
+        except Exception:
+            continue
+    # último recurso: extrai cada objeto {...} e tenta parsear individualmente
+    itens = []
+    for bloco in re.findall(r'\{[\s\S]*?\}', txt):
+        for candidato in (bloco, _reparar_json(bloco)):
+            try:
+                d = json.loads(candidato)
+                if isinstance(d, dict) and d.get('titulo'):
+                    itens.append(d)
+                break
+            except Exception:
+                continue
+    return itens
+
+
 def eu_decido_o_que_salvar(contexto_sessao):
     """
     O núcleo do sistema.
@@ -378,30 +490,21 @@ Responda APENAS com um array JSON válido, sem texto antes ou depois:
 ]
 
 Se não há nada genuinamente novo para salvar, retorne: []
-Seja seletivo. Qualidade sobre quantidade. 2-5 memórias boas é melhor que 10 mediocres."""
+Seja seletivo. Qualidade sobre quantidade. 2-5 memórias boas é melhor que 10 mediocres.
 
-    resposta = claude(prompt, max_tokens=1500)
+REGRA DE SINTAXE OBRIGATÓRIA: dentro dos valores use aspas SIMPLES (') para destacar
+termos — NUNCA aspas duplas (") sem escapar, e NUNCA quebra de linha dentro da string."""
+
+    resposta = claude(prompt, max_tokens=3000)
     if not resposta:
         return []
-    
-    # Extrai JSON da resposta — tolera texto/cerca markdown ao redor
-    try:
-        resposta = resposta.strip()
-        if '```' in resposta:
-            import re
-            match = re.search(r'\[[\s\S]+\]', resposta)
-            if match:
-                resposta = match.group(0)
-        elif not resposta.lstrip().startswith('['):
-            import re
-            match = re.search(r'\[[\s\S]*\]', resposta)
-            if match:
-                resposta = match.group(0)
-        return json.loads(resposta)
-    except json.JSONDecodeError as e:
-        print(f"[erro JSON] {e}")
-        print(f"Resposta recebida: {resposta[:200]}")
-        return []
+
+    # Extrai JSON da resposta — tolera cerca markdown, aspas soltas e truncamento
+    memorias = _parse_array_json(resposta)
+    if not memorias and resposta.strip() not in ('[]', '```'):
+        print("[erro JSON] não foi possível reparar a resposta do LLM")
+        print(f"Resposta recebida: {resposta[:300]}")
+    return memorias
 
 def eu_decido_o_que_esquecer(memorias):
     """
